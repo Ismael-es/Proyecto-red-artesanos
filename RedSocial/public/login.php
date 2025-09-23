@@ -1,29 +1,12 @@
 <?php
 
-include "../logica/conexion.php";
-include "../logica/claseUsuario.php";
 
 
-
-if(isset($_POST['enviarRegistro'])){
-
-    $conexionBD=new Conexion();
-
-    $usuario=new Usuario(
-        htmlspecialchars($_POST['nombre'], ENT_QUOTES, 'UTF-8'),
-         htmlspecialchars($_POST['apellido'], ENT_QUOTES, 'UTF-8'),
-         htmlspecialchars($_POST['gmail'], ENT_QUOTES, 'UTF-8'),
-        password_hash($_POST['contraseña'],PASSWORD_DEFAULT)
-    );
-
-    $sql="INSERT INTO `usuario`(`nombre`, `apellido`, `gmail`, `contraseña`) VALUES ('$usuario->nombre','$usuario->apellido','$usuario->gmail','$usuario->contraseña')";
-
-    $conexionBD->ejecutarInstruccion($sql);
-
-    $conexionBD->cerrar_conexion();
+include "../controller/register_login.php";
 
 
-
+if(isset($_POST['cerrar'])){
+    include "../logica/cerrar_session.php";
 }
 
 ?>
@@ -41,9 +24,11 @@ if(isset($_POST['enviarRegistro'])){
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="../assets/estilos.css">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <title>FORMULARIO DE REGISTRO E INICIO SESIÓN</title>
 </head>
-<body>
+<body data-formulario="<?php echo $_SESSION['mostrar_formulario'] ?? 'registro'; ?>">
+    <?php unset($_SESSION['mostrar_formulario']); ?>
     <div class="container-form register">
         <div class="information">
             <div class="info-childs">
@@ -56,17 +41,19 @@ if(isset($_POST['enviarRegistro'])){
             <div class="form-information-childs">
                 <h2>Crear una Cuenta</h2>
                 <p>o usa tu email para registrarte</p>
+               <?php if(isset($_SESSION['error_mail'])): ?>
+                    <div class="alert alert-danger" role="alert"><?php echo $_SESSION['error_mail']; ?></div>
+                    <?php unset($_SESSION['error_mail']); ?>
+                <?php endif; ?>
+                <?php if(isset($_SESSION['exito_registro'])): ?>
+                        <div class="alert alert-success" role="alert"><?php echo $_SESSION['exito_registro']; ?></div>
+                         <?php unset($_SESSION['exito_registro']); ?>
+                <?php endif; ?>
                 <form class="form form-register" method="post">
                     <div>
                         <label>
                             <i class='bx bx-user' ></i>
                             <input type="text" placeholder="Nombre" name="nombre" >
-                        </label>
-                    </div>
-                     <div>
-                        <label>
-                            <i class='bx bx-user' ></i>
-                            <input type="text" placeholder="Apellido" name="apellido" >
                         </label>
                     </div>
                     <div>
@@ -86,7 +73,8 @@ if(isset($_POST['enviarRegistro'])){
                    
                     <input type="submit" value="Registrarse" name="enviarRegistro">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
-                    <div class="alerta-exito">Te registraste correctamente</div>
+                     <input type="submit" value="cerrar" name="cerrar">
+                   
                 </form>
             </div>
         </div>
@@ -106,6 +94,15 @@ if(isset($_POST['enviarRegistro'])){
                 <h2>Iniciar Sesión</h2>
                
                 <p>o Iniciar Sesión con una cuenta</p>
+
+                <?php if(isset($_SESSION['error_login'])): ?>
+                 <div  class="alert alert-danger" role="alert"><?php echo $_SESSION['error_login']; ?></div>
+                    <?php unset($_SESSION['error_login']); ?>
+                <?php endif; ?>
+                 <?php if(isset($_SESSION['error_sesion'])): ?>
+                 <div  class="alert alert-danger" role="alert"><?php echo $_SESSION['error_sesion']; ?></div>
+                    <?php unset($_SESSION['error_sesion']); ?>
+                <?php endif; ?>
                 <form class="form form-login" method="post">
                     <div>
                         <label >
@@ -119,14 +116,16 @@ if(isset($_POST['enviarRegistro'])){
                             <input type="password" placeholder="Contraseña" name="contraseñaLogin">
                         </label>
                     </div>
-                    <input type="submit" value="Iniciar Sesión">
+                    <input type="submit" value="Iniciar Sesión" name="enviarLogin">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
-                    <div class="alerta-exito">Te registraste correctamente</div>
+                    <input type="submit" value="cerrar" name="cerrar">
+                   
                 </form>
             </div>
         </div>
     </div>
     <script src="../assets/funcionalidades.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
  
 </body>
 </html>

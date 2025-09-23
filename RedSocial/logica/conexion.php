@@ -12,7 +12,7 @@ class Conexion{
         try{
             $this->conexion=mysqli_connect($this->servidor,$this->usuario,$this->contraseña,$this->base_datos); // conexion a la base de datos
 
-            echo "Se conecto exitosametne";
+         
         }catch(Exception $e){
             echo "ERROR DE CONEXION". $e->getMessage(); //hubo un error de conexion
         }
@@ -63,7 +63,7 @@ class Conexion{
 
     public function cerrar_conexion(){
         $this->conexion->close();
-        echo "se cerro la conexion correctamente"; 
+     
     }
 
 }

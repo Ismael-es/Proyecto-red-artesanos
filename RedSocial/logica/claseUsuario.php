@@ -3,10 +3,12 @@
 class Usuario{
     
     public function __construct( // properties promotion, evitar duplicar codigo
-        private $nombre,
-        private $apellido,
-        private $gmail,
-        private $contraseña
+        private  $nombre,
+        private ?string $apellido="",
+        private  $gmail,
+        private $contraseña,
+        private ?string $intereses="",
+        private ?string $antecedentes=""
 
     ){
 
