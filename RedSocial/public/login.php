@@ -1,5 +1,31 @@
 <?php
 
+include "../logica/conexion.php";
+include "../logica/claseUsuario.php";
+
+
+
+if(isset($_POST['enviarRegistro'])){
+
+    $conexionBD=new Conexion();
+
+    $usuario=new Usuario(
+        htmlspecialchars($_POST['nombre'], ENT_QUOTES, 'UTF-8'),
+         htmlspecialchars($_POST['apellido'], ENT_QUOTES, 'UTF-8'),
+         htmlspecialchars($_POST['gmail'], ENT_QUOTES, 'UTF-8'),
+        password_hash($_POST['contraseña'],PASSWORD_DEFAULT)
+    );
+
+    $sql="INSERT INTO `usuario`(`nombre`, `apellido`, `gmail`, `contraseña`) VALUES ('$usuario->nombre','$usuario->apellido','$usuario->gmail','$usuario->contraseña')";
+
+    $conexionBD->ejecutarInstruccion($sql);
+
+    $conexionBD->cerrar_conexion();
+
+
+
+}
+
 ?>
 
 
@@ -30,7 +56,7 @@
             <div class="form-information-childs">
                 <h2>Crear una Cuenta</h2>
                 <p>o usa tu email para registrarte</p>
-                <form class="form form-register" novalidate>
+                <form class="form form-register" method="post">
                     <div>
                         <label>
                             <i class='bx bx-user' ></i>
@@ -46,17 +72,19 @@
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="email" >
+                            <input type="email" placeholder="Correo Electronico" name="gmail" >
                         </label>
                     </div>
                    <div>
                         <label>
                             <i class='bx bx-lock-alt' ></i>
-                            <input type="password" placeholder="Contraseña" name="congraseña">
+                            <input type="password" placeholder="Contraseña" name="contraseña">
                         </label>
                    </div>
+
                    
-                    <input type="submit" value="Registrarse">
+                   
+                    <input type="submit" value="Registrarse" name="enviarRegistro">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
                     <div class="alerta-exito">Te registraste correctamente</div>
                 </form>
@@ -78,17 +106,17 @@
                 <h2>Iniciar Sesión</h2>
                
                 <p>o Iniciar Sesión con una cuenta</p>
-                <form class="form form-login"novalidate>
+                <form class="form form-login" method="post">
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="userPassword">
+                            <input type="email" placeholder="Correo Electronico" name="gmailLogin">
                         </label>
                     </div>
                     <div>
                         <label>
                             <i class='bx bx-lock-alt' ></i>
-                            <input type="password" placeholder="Contraseña" name="userPassword">
+                            <input type="password" placeholder="Contraseña" name="contraseñaLogin">
                         </label>
                     </div>
                     <input type="submit" value="Iniciar Sesión">
