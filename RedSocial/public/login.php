@@ -137,16 +137,28 @@ if(isset($_POST['cerrar'])){
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="gmailLogin" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" >
+                            <input type="email" placeholder="Correo Electronico" name="gmailLogin" id="gmailVerificarLogin" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" >
                         </label>
+                        <div class="alerta-gmail-login">
+                            <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert"  >
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                <span id="error-gmail-login"></span>
+                            </div>
+                        </div>
                     </div>
                     <div>
                         <label>
                             <i class='bx bx-lock-alt' ></i>
-                            <input type="password" placeholder="Contraseña" name="contraseñaLogin" required>
+                            <input type="password" placeholder="Contraseña" name="contraseñaLogin"  required pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$" id="contraseñaVerificarLogin"> 
                         </label>
+                         <div class="alerta-contraseña-login">
+                            <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert" >
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                <span id="error-contraseña-login"></span>
+                            </div>
+                        </div>
                     </div>
-                    <input type="submit" value="Iniciar Sesión" name="enviarLogin">
+                    <input type="submit" value="Iniciar Sesión" name="enviarLogin" id="btn-iniciarSesion">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
                     <input type="submit" value="cerrar" name="cerrar">
                    
@@ -156,7 +168,7 @@ if(isset($_POST['cerrar'])){
     </div>
     <script src="../assets/funcionalidades.js"></script>
     <script src="../assets/validacionFormulario.js"></script>
-
+    <script src="../assets/validacionLogin.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
    
 </body>

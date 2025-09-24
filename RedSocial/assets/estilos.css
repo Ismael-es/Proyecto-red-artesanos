@@ -220,6 +220,14 @@ body {
 .alerta-contraseña {
   display: none;  
 }
+.alerta-gmail-login {
+  display: none;
+
+}
+
+.alerta-contraseña-login {
+  display: none;  
+}
 
 /*RESPONSIVE FORM*/
 

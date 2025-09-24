@@ -52,7 +52,7 @@ enviar.addEventListener('click', ()=>{
             contraseña.innerHTML="Debe ingresar la contraseña";
         }else if(inputContraseña.validity.patternMismatch){
             alertaContraseña.style.display="block";
-            contraseña.innerHTML="ingrese bien los datos de la contraseña";
+            contraseña.innerHTML="La contraseña debe tener al menos 8 caracteres, una letra mayúscula y un número";
          }else{
             alertaContraseña.style.display="none";
           
