@@ -17,19 +17,19 @@ if (isset($_POST['enviarRegistro'])) {
     if ($check_de_mail && count($check_de_mail) > 0) {
         $_SESSION['error_mail'] = "Este email ya ha sido registrado";
         $_SESSION['mostrar_formulario'] = 'registro';
-        header("Location: login.php");
-        exit;
+    
+      
     } else {
         $usuario = new Usuario($nombre, "", $gmail, $contraseña, "", "");
         $sql = "INSERT INTO `usuario`(`nombre`, `gmail`, `contraseña`) VALUES ('$usuario->nombre','$usuario->gmail','$usuario->contraseña')";
         $conexionBD->ejecutarInstruccion($sql);
 
         $_SESSION['exito_registro'] = "Te registraste correctamente";
-        $_SESSION['mostrar_formulario'] = 'login'; // mostrar login después de registro
+        $_SESSION['mostrar_formulario'] = 'registro'; 
         $conexionBD->cerrar_conexion();
 
-        header("Location: login.php");
-        exit;
+       
+       
     }
 }
 
@@ -48,19 +48,19 @@ if (isset($_POST['enviarLogin'])) {
         if (password_verify($contraseña, $fila['contraseña'])) {
             $_SESSION['gmail'] = $fila['gmail'];
     
-            header("Location:../public/principal.php");
-            exit;
+          
+           
         } else {
             $_SESSION['error_login'] = "Email o contraseña incorrectos";
             $_SESSION['mostrar_formulario'] = 'login';
-            header("Location:../public/login.php");
-            exit;
+           
+            
         }
     } else {
         $_SESSION['error_sesion'] = "No se ha registrado todavía";
         $_SESSION['mostrar_formulario'] = 'login';
-        header("Location:../public/login.php");
-        exit;
+        
+       
     }
 
     $conexionBD->cerrar_conexion();

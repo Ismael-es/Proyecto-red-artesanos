@@ -19,13 +19,18 @@ if(isset($_POST['cerrar'])){
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="../assets/estilos.css">
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+     
+  
+   <link rel="stylesheet" href="../assets/estilos.css?v=<?php echo time(); ?>">
     <title>FORMULARIO DE REGISTRO E INICIO SESIÓN</title>
+
 </head>
 <body data-formulario="<?php echo $_SESSION['mostrar_formulario'] ?? 'registro'; ?>">
     <?php unset($_SESSION['mostrar_formulario']); ?>
@@ -49,37 +54,62 @@ if(isset($_POST['cerrar'])){
                         <div class="alert alert-success" role="alert"><?php echo $_SESSION['exito_registro']; ?></div>
                          <?php unset($_SESSION['exito_registro']); ?>
                 <?php endif; ?>
-                <form class="form form-register" method="post">
+                <form class="form form-register" method="post" id="formularioRegistro">
                     <div>
                         <label>
                             <i class='bx bx-user' ></i>
-                            <input type="text" placeholder="Nombre" name="nombre" >
+                            <input type="text" placeholder="Nombre" name="nombre"  required pattern="^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$" id="nombreVerificar">
+                           
                         </label>
+                        <div class="alerta-nombre">
+                            <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert">
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                <span id="error-nombre"></span>
+                            </div>
+                        </div>
+                        
+                     
                     </div>
+                    
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="gmail" >
+                            <input type="email" placeholder="Correo Electronico" name="gmail" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" id="gmailVerificar">
                         </label>
+
+                          <div class="alerta-gmail">
+                            <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert"  >
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                <span id="error-gmail"></span>
+                            </div>
+                        </div>
                     </div>
                    <div>
                         <label>
                             <i class='bx bx-lock-alt' ></i>
-                            <input type="password" placeholder="Contraseña" name="contraseña">
+                            <input type="password" placeholder="Contraseña" name="contraseña" required  pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$" id="contraseñaVerificar">
                         </label>
+                          <div class="alerta-contraseña">
+                            <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert" >
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                <span id="error-contraseña"></span>
+                            </div>
+                        </div>
                    </div>
 
                    
                    
-                    <input type="submit" value="Registrarse" name="enviarRegistro">
+                    <input type="submit" value="Registrarse" name="enviarRegistro" id="btn-registrarse">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
                      <input type="submit" value="cerrar" name="cerrar">
                    
                 </form>
+
+             
             </div>
         </div>
     </div>
-
+                       
 
     <div class="container-form login hide">
         <div class="information">
@@ -103,17 +133,17 @@ if(isset($_POST['cerrar'])){
                  <div  class="alert alert-danger" role="alert"><?php echo $_SESSION['error_sesion']; ?></div>
                     <?php unset($_SESSION['error_sesion']); ?>
                 <?php endif; ?>
-                <form class="form form-login" method="post">
+                <form class="form form-login" method="post" id="formularioLogin">
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="gmailLogin">
+                            <input type="email" placeholder="Correo Electronico" name="gmailLogin" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" >
                         </label>
                     </div>
                     <div>
                         <label>
                             <i class='bx bx-lock-alt' ></i>
-                            <input type="password" placeholder="Contraseña" name="contraseñaLogin">
+                            <input type="password" placeholder="Contraseña" name="contraseñaLogin" required>
                         </label>
                     </div>
                     <input type="submit" value="Iniciar Sesión" name="enviarLogin">
@@ -125,7 +155,9 @@ if(isset($_POST['cerrar'])){
         </div>
     </div>
     <script src="../assets/funcionalidades.js"></script>
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
- 
+    <script src="../assets/validacionFormulario.js"></script>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+   
 </body>
 </html>
