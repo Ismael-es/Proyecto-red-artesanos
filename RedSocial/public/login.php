@@ -5,7 +5,7 @@
 include "../controller/register_login.php";
 
 
-if(isset($_POST['cerrar'])){
+if(isset($_POST['cerrar'])){ //cierra la session
     include "../logica/cerrar_session.php";
 }
 
