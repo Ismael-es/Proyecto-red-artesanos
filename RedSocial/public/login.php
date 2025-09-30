@@ -160,7 +160,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                     </div>
                     <input type="submit" value="Iniciar Sesión" name="enviarLogin" id="btn-iniciarSesion">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
-                    <input type="submit" value="cerrar" name="cerrar">
+                   <a href="recuperarContraseña.php">¿Olvidaste tu contraseña ?</a>
                    
                 </form>
             </div>

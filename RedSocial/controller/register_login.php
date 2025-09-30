@@ -12,7 +12,7 @@ if (isset($_POST['enviarRegistro'])) {
     $gmail = htmlspecialchars($_POST['gmail'], ENT_QUOTES, 'UTF-8');
     $contraseña = password_hash($_POST['contraseña'], PASSWORD_DEFAULT);
 
-    $check_de_mail = $conexionBD->ejecutarConsulta("SELECT `gmail` FROM `usuario` WHERE gmail='$gmail'");
+    $check_de_mail = $conexionBD->ejecutarConsulta("SELECT `email` FROM `usuario` WHERE email='$gmail'");
 
     if ($check_de_mail && count($check_de_mail) > 0) {
         $_SESSION['error_mail'] = "Este email ya ha sido registrado";
@@ -21,7 +21,7 @@ if (isset($_POST['enviarRegistro'])) {
       
     } else {
         $usuario = new Usuario($nombre, "", $gmail, $contraseña, "", "");
-        $sql = "INSERT INTO `usuario`(`nombre`, `gmail`, `contraseña`) VALUES ('$usuario->nombre','$usuario->gmail','$usuario->contraseña')";
+        $sql = "INSERT INTO `usuario`(`nombre`, `email`, `contraseña`) VALUES ('$usuario->nombre','$usuario->gmail','$usuario->contraseña')";
         $conexionBD->ejecutarInstruccion($sql);
 
         $_SESSION['exito_registro'] = "Te registraste correctamente";
@@ -40,7 +40,7 @@ if (isset($_POST['enviarLogin'])) {
     $gmail = $_POST['gmailLogin'];
     $contraseña = $_POST['contraseñaLogin'];
 
-    $sql = "SELECT * FROM `usuario` WHERE gmail='$gmail'";
+    $sql = "SELECT * FROM `usuario` WHERE email='$gmail'";
     $datos = $conexionBD->ejecutarConsulta($sql);
 
     if ($datos && count($datos) > 0) {
@@ -65,3 +65,5 @@ if (isset($_POST['enviarLogin'])) {
 
     $conexionBD->cerrar_conexion();
 }
+
+

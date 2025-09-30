@@ -1,7 +1,7 @@
 <?php
 include "../logica/conexion.php";
 
-
+include"cpes mzjb obqq jdse";
 
 
 if(isset($_POST['enviar'])){
