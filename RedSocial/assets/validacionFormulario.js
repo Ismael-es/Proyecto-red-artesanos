@@ -26,6 +26,7 @@ enviar.addEventListener('click', ()=>{
     }else{
           console.log("click else");
 
+          
         if(inputNombre.validity.valueMissing){
             alertaNombre.style.display="block";
              nombre.innerHTML="Debe ingresar el nombre";

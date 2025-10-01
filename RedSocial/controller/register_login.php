@@ -8,11 +8,46 @@ include "../logica/claseUsuario.php";
 if (isset($_POST['enviarRegistro'])) {
     $conexionBD = new Conexion();
 
-    $nombre = htmlspecialchars($_POST['nombre'], ENT_QUOTES, 'UTF-8');
-    $gmail = htmlspecialchars($_POST['gmail'], ENT_QUOTES, 'UTF-8');
+    $nombre = $_POST['nombre'];
+    $gmail =  $_POST['gmail'];
+    $contraseña = $_POST['contraseña'];
+
+    $errores=[];
+
+
+    if(empty($nombre)){
+        $errores['nombre']="debe ingresar el nombre del usuario";
+    }
+    if(empty($contraseña)){
+        $errores['contraseña']="debe ingresar la contraseña";
+    }
+    if(empty($gmail)){
+        $errores['gmail']="debe ingresar el mail";
+    }
+   
+    if (!preg_match("/^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$/", $nombre)) {
+        $errores['nombre'] = "Ingrese bien los datos del nombre";
+    }
+
+     if (!filter_var($gmail, FILTER_VALIDATE_EMAIL)) {
+        $errores['gmail'] = "Ingrese bien los datos del mail";
+    }
+
+    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/", $contraseña)) {
+        $errores['contraseña'] = "La contraseña debe tener al menos 8 caracteres, una letra mayúscula y un número";
+    }
+
+    if(!empty($errores)){
+         $_SESSION['errores_registro'] = $errores;
+        $_SESSION['mostrar_formulario'] = 'registro';
+
+    }else{
+
+         $nombre = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['nombre']);
+    $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['gmail']);
     $contraseña = password_hash($_POST['contraseña'], PASSWORD_DEFAULT);
 
-    $check_de_mail = $conexionBD->ejecutarConsulta("SELECT `gmail` FROM `usuario` WHERE gmail='$gmail'");
+    $check_de_mail = $conexionBD->ejecutarConsulta("SELECT `email` FROM `usuario` WHERE email='$gmail'");
 
     if ($check_de_mail && count($check_de_mail) > 0) {
         $_SESSION['error_mail'] = "Este email ya ha sido registrado";
@@ -21,7 +56,7 @@ if (isset($_POST['enviarRegistro'])) {
       
     } else {
         $usuario = new Usuario($nombre, "", $gmail, $contraseña, "", "");
-        $sql = "INSERT INTO `usuario`(`nombre`, `gmail`, `contraseña`) VALUES ('$usuario->nombre','$usuario->gmail','$usuario->contraseña')";
+        $sql = "INSERT INTO `usuario`(`nombre`, `email`, `contraseña`) VALUES ('$usuario->nombre','$usuario->gmail','$usuario->contraseña')";
         $conexionBD->ejecutarInstruccion($sql);
 
         $_SESSION['exito_registro'] = "Te registraste correctamente";
@@ -31,17 +66,46 @@ if (isset($_POST['enviarRegistro'])) {
        
        
     }
+
+}
 }
 
 
 if (isset($_POST['enviarLogin'])) {
     $conexionBD = new Conexion();
 
-    $gmail = $_POST['gmailLogin'];
-    $contraseña = $_POST['contraseñaLogin'];
+    $gmail =  $_POST['gmailLogin'];
+    $contraseña =  $_POST['contraseñaLogin'];
 
-    $sql = "SELECT * FROM `usuario` WHERE gmail='$gmail'";
-    $datos = $conexionBD->ejecutarConsulta($sql);
+    $erroresLogin=[];
+
+    if(empty($gmail)){
+        $erroresLogin['gmail']="Debe ingresar el mail";
+    }
+
+    if(empty($contraseña)){
+        $erroresLogin['contraseña']="debe ingresar la contraseña";
+    }
+
+    if (!filter_var($gmail, FILTER_VALIDATE_EMAIL)) {
+        $erroresLogin['gmail'] = "Correo inválido";
+    }
+
+     if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/", $contraseña)) {
+        $erroresLogin['contraseña'] = "La contraseña debe tener al menos 8 caracteres, una letra mayúscula y un número";
+    }
+   
+    if(!empty($erroresLogin)){
+         $_SESSION['errores_login'] = $erroresLogin;
+        $_SESSION['mostrar_formulario'] = 'login';
+
+    }else{
+
+        $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['gmailLogin']);
+    $contraseña =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['contraseñaLogin']);
+
+    $sql = "SELECT * FROM `usuario` WHERE email='$gmail'";
+    $datos = $conexionBD->ejecutarConsulta($sql); 
 
     if ($datos && count($datos) > 0) {
         $fila = $datos[0];
@@ -64,4 +128,8 @@ if (isset($_POST['enviarLogin'])) {
     }
 
     $conexionBD->cerrar_conexion();
+
 }
+}
+
+

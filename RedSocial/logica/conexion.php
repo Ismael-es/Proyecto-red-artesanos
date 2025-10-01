@@ -18,6 +18,10 @@ class Conexion{
         }
     }
 
+    public function getConexion() {
+        return $this->conexion;
+    }
+
     public function ejecutarInstruccion($instruccion){
         try{
 
