@@ -61,10 +61,17 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <input type="text" placeholder="Nombre" name="nombre"  required pattern="^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$" id="nombreVerificar">
                            
                         </label>
-                        <div class="alerta-nombre">
+                        <div class="alerta-nombre" style="display: <?php echo isset($_SESSION['errores_registro']['nombre']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert">
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-nombre"></span>
+                                <span id="error-nombre">
+                                    <?php 
+                                     if(isset($_SESSION['errores_registro']['nombre'])) {
+                                        echo "".$_SESSION['errores_registro']['nombre']; 
+                                        unset($_SESSION['errores_registro']['nombre']);
+                                        }
+                                     ?>
+                                </span>
                             </div>
                         </div>
                         
@@ -77,10 +84,17 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <input type="email" placeholder="Correo Electronico" name="gmail" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" id="gmailVerificar">
                         </label>
 
-                          <div class="alerta-gmail">
+                          <div class="alerta-gmail"  style="display: <?php echo isset($_SESSION['errores_registro']['gmail']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert"  >
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-gmail"></span>
+                                <span id="error-gmail">
+                                    <?php 
+                                     if(isset($_SESSION['errores_registro']['gmail'])) {
+                                        echo "".$_SESSION['errores_registro']['gmail']; 
+                                        unset($_SESSION['errores_registro']['gmail']);
+                                        }
+                                     ?>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -89,10 +103,17 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <i class='bx bx-lock-alt' ></i>
                             <input type="password" placeholder="Contraseña" name="contraseña" required  pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$" id="contraseñaVerificar">
                         </label>
-                          <div class="alerta-contraseña">
+                          <div class="alerta-contraseña"  style="display: <?php echo isset($_SESSION['errores_registro']['contraseña']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert" >
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-contraseña"></span>
+                                <span id="error-contraseña">
+                                      <?php 
+                                     if(isset($_SESSION['errores_registro']['contraseña'])) {
+                                        echo "".$_SESSION['errores_registro']['contraseña']; 
+                                        unset($_SESSION['errores_registro']['contraseña']);
+                                        }
+                                     ?>
+                                </span>
                             </div>
                         </div>
                    </div>
@@ -139,10 +160,17 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <i class='bx bx-envelope' ></i>
                             <input type="email" placeholder="Correo Electronico" name="gmailLogin" id="gmailVerificarLogin" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" >
                         </label>
-                        <div class="alerta-gmail-login">
+                        <div class="alerta-gmail-login" style="display: <?php echo isset($_SESSION['errores_login']['gmail']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert"  >
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-gmail-login"></span>
+                                <span id="error-gmail-login">
+                                    <?php
+                                        if(isset($_SESSION['errores_login']['gmail'])) {
+                                        echo $_SESSION['errores_login']['gmail']; 
+                                        unset($_SESSION['errores_login']['gmail']);
+                                        }
+                                     ?>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -151,10 +179,17 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <i class='bx bx-lock-alt' ></i>
                             <input type="password" placeholder="Contraseña" name="contraseñaLogin"  required pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$" id="contraseñaVerificarLogin"> 
                         </label>
-                         <div class="alerta-contraseña-login">
+                         <div class="alerta-contraseña-login" style="display: <?php echo isset($_SESSION['errores_registro']['contraseña']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert" >
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-contraseña-login"></span>
+                                <span id="error-contraseña-login">
+                                    <?php
+                                        if(isset($_SESSION['errores_login']['contraseña'])) {
+                                        echo $_SESSION['errores_login']['contraseña']; 
+                                        unset($_SESSION['errores_login']['contraseña']);
+                                        }
+                                     ?>
+                                </span>
                             </div>
                         </div>
                     </div>
