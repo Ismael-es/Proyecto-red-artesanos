@@ -30,6 +30,7 @@ if(isset($_POST['enviarCodigo'])){
         
     }else{
         
+         $email =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['emailRecuperar']);
 
     // Verificar que el email existe en la base de datos
     $sql = "SELECT * FROM `usuario` WHERE email='$email'";
@@ -191,7 +192,7 @@ if(isset($_POST['verificarCodigo'])){
         $_SESSION['errorCodigo']=$error_cod;
     }else{
         
-    
+        $codigoIngresado = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['codigoVerificacion']);
 
     // Verificar que existe sesión de código
     if(!isset($_SESSION['codigo_recuperacion'])){
@@ -260,6 +261,8 @@ if(isset($_POST['cambiarContraseña'])){
 
     }else{
 
+        $nuevaContraseña =mysqli_real_escape_string($conexionBD->getConexion(),$_POST['nuevaContraseña']);
+        $confirmarContraseña = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['confirmarContraseña']);
     
 
     // Validar que las contraseñas coincidan
