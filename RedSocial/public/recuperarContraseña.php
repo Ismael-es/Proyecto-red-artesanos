@@ -50,10 +50,18 @@ include "../controller/register_login.php";
                                    required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
                                    id="emailVerificar">
                         </label>
-                        <div class="alerta-gmail">
+                        <div class="alerta-gmail" style="display: <?php echo isset($_SESSION['error_mail']['email']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert">
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-gmail"></span>
+                                <span id="error-gmail">
+                                    <?php
+                                        if(isset($_SESSION['error_mail']['email'])) {
+                                        echo $_SESSION['error_mail']['email']; 
+                                        unset($_SESSION['error_mail']['email']);
+                                        }
+                                    
+                                    ?>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -94,10 +102,18 @@ include "../controller/register_login.php";
                             <input type="text" placeholder="Código de Verificación" name="codigoVerificacion" 
                                    required pattern="^[0-9]{6}$" id="codigoVerificar" maxlength="6">
                         </label>
-                        <div class="alerta-codigo">
+                        <div class="alerta-codigo" style="display: <?php echo isset($_SESSION['errorCodigo']['error_codigo_sinI']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert">
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-codigo"></span>
+                                <span id="error-codigo">
+                                     <?php
+                                        if(isset($_SESSION['errorCodigo']['error_codigo_sinI'])) {
+                                        echo $_SESSION['errorCodigo']['error_codigo_sinI']; 
+                                        unset($_SESSION['errorCodigo']['error_codigo_sinI']);
+                                        }
+                                    
+                                    ?>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -144,10 +160,18 @@ include "../controller/register_login.php";
                                    required pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$" 
                                    id="nuevaContraseñaVerificar">
                         </label>
-                        <div class="alerta-nueva-contraseña">
+                        <div class="alerta-nueva-contraseña" style="display: <?php echo isset($_SESSION['erroresC']['contraseña_incorrecta']) ? 'block' : 'none'; ?>;">
                             <div class="alerta alert alert-danger py-1 px-2 d-flex align-items-center" role="alert">
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
-                                <span id="error-nueva-contraseña"></span>
+                                <span id="error-nueva-contraseña">
+                                      <?php
+                                        if(isset($_SESSION['erroresC']['contraseña_incorrecta'])) {
+                                        echo $_SESSION['erroresC']['contraseña_incorrecta']; 
+                                        unset($_SESSION['erroresC']['contraseña_incorrecta']);
+                                        }
+                                    
+                                    ?>
+                                </span>
                             </div>
                         </div>
                     </div>
