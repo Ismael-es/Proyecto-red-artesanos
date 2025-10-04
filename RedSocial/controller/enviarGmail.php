@@ -12,8 +12,25 @@ $conexionBD = new Conexion();
 
 // ==================== PASO 1: ENVIAR CÓDIGO ====================
 if(isset($_POST['enviarCodigo'])){
+
+    $email =  $_POST['emailRecuperar'];
+
+    $errores_mail_recuperacion=[];
+
+    if(empty($email)){
+        $errores_mail_recuperacion['email']="debe ingresar el mail";
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errores_mail_recuperacion['email'] = "Ingrese bien los datos del mail";
+    }
     
-    $email = $_POST['emailRecuperar'];
+    if(!empty($errores_mail_recuperacion)){
+        $_SESSION['error_mail']=$errores_mail_recuperacion;
+        
+    }else{
+        
+         $email =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['emailRecuperar']);
 
     // Verificar que el email existe en la base de datos
     $sql = "SELECT * FROM `usuario` WHERE email='$email'";
@@ -151,14 +168,32 @@ if(isset($_POST['enviarCodigo'])){
         $_SESSION['paso_recuperacion'] = 'solicitar';
         header("Location: ../public/recuperarContraseña.php");
         exit();
+        }
     }
+
 }
+
 
 // ==================== PASO 2: VERIFICAR CÓDIGO ====================
 if(isset($_POST['verificarCodigo'])){
+
+
+    
     
     $codigoIngresado = $_POST['codigoVerificacion'];
-    
+
+    $error_cod=[];
+
+    if(empty($codigoIngresado)){
+        $error_cod['error_codigo_sinI']="Debe ingresar el codigo";
+    }
+
+    if(!empty($error_cod)){
+        $_SESSION['errorCodigo']=$error_cod;
+    }else{
+        
+        $codigoIngresado = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['codigoVerificacion']);
+
     // Verificar que existe sesión de código
     if(!isset($_SESSION['codigo_recuperacion'])){
         $_SESSION['error_codigo'] = "Sesión expirada. Solicita un nuevo código.";
@@ -190,6 +225,8 @@ if(isset($_POST['verificarCodigo'])){
         header("Location: ../public/recuperarContraseña.php");
         exit();
     }
+
+}
 }
 
 // ==================== PASO 3: CAMBIAR CONTRASEÑA ====================
@@ -206,7 +243,28 @@ if(isset($_POST['cambiarContraseña'])){
     $nuevaContraseña = $_POST['nuevaContraseña'];
     $confirmarContraseña = $_POST['confirmarContraseña'];
     $email = $_SESSION['email_recuperacion'];
+
+    $errores_contraseña=[];
+
+    if(empty($nuevaContraseña) || empty($confirmarContraseña)){
+        $errores_contraseña['contraseña_incorrecta']="Debe ingresar las contraseñas";
+    }
+
+     if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/", $nuevaContraseña)) {
+        $errores_contraseña['contraseña_incorrecta']="La contraseña debe tener al menos 8 caracteres, una letra mayúscula y un número";
+    }
     
+
+    if(!empty($errores_contraseña)){
+
+        $_SESSION['erroresC']=$errores_contraseña;
+
+    }else{
+
+        $nuevaContraseña =mysqli_real_escape_string($conexionBD->getConexion(),$_POST['nuevaContraseña']);
+        $confirmarContraseña = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['confirmarContraseña']);
+    
+
     // Validar que las contraseñas coincidan
     if($nuevaContraseña !== $confirmarContraseña){
         $_SESSION['error_password'] = "Las contraseñas no coinciden.";
@@ -248,6 +306,9 @@ if(isset($_POST['cambiarContraseña'])){
         header("Location: ../public/recuperarContraseña.php");
         exit();
     }
+
+}
+
 }
 
 $conexionBD->cerrar_conexion();

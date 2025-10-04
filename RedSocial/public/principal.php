@@ -1,7 +1,15 @@
 <?php
 include "../logica/conexion.php";
 
-include"cpes mzjb obqq jdse";
+session_start();
+
+if(empty($_SESSION['idUsuario'])){
+
+      header("Location: ../public/login.php");
+    exit();
+
+}
+
 
 
 if(isset($_POST['enviar'])){

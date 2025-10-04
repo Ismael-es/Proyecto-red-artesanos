@@ -109,8 +109,14 @@ if (isset($_POST['enviarLogin'])) {
 
     if ($datos && count($datos) > 0) {
         $fila = $datos[0];
+
+        if($fila['email']==$gmail){
+
+            
         if (password_verify($contraseña, $fila['contraseña'])) {
-            $_SESSION['gmail'] = $fila['gmail'];
+           
+            $_SESSION['idUsuario']=$fila['id_usuario'];
+
     
           
            
@@ -120,6 +126,17 @@ if (isset($_POST['enviarLogin'])) {
            
             
         }
+            
+        }else{
+             $_SESSION['error_login'] = "Email o contraseña incorrectos";
+            $_SESSION['mostrar_formulario'] = 'login';
+        }
+
+
+    
+
+
+
     } else {
         $_SESSION['error_sesion'] = "No se ha registrado todavía";
         $_SESSION['mostrar_formulario'] = 'login';
