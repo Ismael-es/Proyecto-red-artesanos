@@ -18,7 +18,7 @@ $sqlAlbum="SELECT imagen.id_album,album.titulo, COUNT(imagen.id_imagen) AS canti
 $imagenesAlbum=$conexionDB->ejecutarConsulta($sqlAlbum);
 
 
-/*traer imagenes desde un album para mostrar */
+/*traer imagenes desde un album para mostrar solo si hace click en determinado album*/
 
 
 if(isset($_GET['album'])){
