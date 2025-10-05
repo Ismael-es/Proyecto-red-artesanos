@@ -116,6 +116,8 @@ if (isset($_POST['enviarLogin'])) {
         if (password_verify($contraseña, $fila['contraseña'])) {
            
             $_SESSION['idUsuario']=$fila['id_usuario'];
+            header("Location: ../public/perfilUsuarios.php");
+            exit();
 
     
           
