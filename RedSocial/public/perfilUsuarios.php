@@ -119,9 +119,6 @@ if(empty($_SESSION['idUsuario'])){
                                     <a href="#" class="photo-action">
                                         <i class="far fa-heart"></i>
                                     </a>
-                                    <a href="#" class="photo-action">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -131,19 +128,59 @@ if(empty($_SESSION['idUsuario'])){
                 </div>
             </div>
 
-            <div class="tab-pane fade" id="albums" role="tabpanel">
-                <div class="row g-4 mt-3">
+            <?php  ?>
 
-                    <?php foreach($imagenesAlbum as $valor){ ?>
-                        <div class="col-md-4">
-                            <div class="card border-0 shadow-sm">
-                                <img src="<?php echo $datos[0]['url_imagen']; ?>" class="card-img-top" alt="Album">
-                                <div class="card-body">
-                                    <h5 class="card-title"><?php echo $valor['titulo'] ?></h5>
-                                    <p class="text-muted mb-0"><i class="fas fa-images"></i> <?php echo $valor['cantidadImagenes'] ?></p>
+            <div class="tab-pane fade" id="albums" role="tabpanel">
+                <div class="row g-4 mt-3 ">
+                    
+                    <?php if(isset($_GET['album'])){ ?>
+
+                        <div class="mb-4">
+                            <a href="perfilUsuarios.php" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Volver a álbumes
+                            </a>
+                        </div>
+
+                        <div class="tab-pane fade show active" id="photos" role="tabpanel">
+                            <div class="gallery-wrapper">
+                                <div class="photo-grid">
+
+                                    <?php foreach($albumContenido as $imagenes){ ?>
+                                    <div class="photo-item large">
+                                        <img src="<?php echo $imagenes['url_imagen']; ?>" alt="<?php echo $imagenes['titulo']; ?>">
+                                        <div class="photo-overlay">
+                                            <h3 class="photo-title"><?php echo $imagenes['titulo']; ?></h3>
+                                            <div class="photo-actions">
+                                                <a href="#" class="photo-action">
+                                                    <i class="far fa-heart"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <?php } ?>
+
                                 </div>
                             </div>
                         </div>
+                    
+                    <?php }else{ ?>
+
+                    <?php foreach($imagenesAlbum as $valor){ ?>
+                        
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <a href="perfilUsuarios.php?album=<?php echo $valor['id_album']; ?>" class="text-decoration-none text-dark">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <img src="<?php echo $datos[1]['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><?php echo $valor['titulo'] ?></h5>
+                                            <p class="text-muted mb-0"><i class="fas fa-images"></i> <?php echo $valor['cantidadImagenes'] ?></p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        
+                    <?php } ?>
+
                     <?php } ?>
                     
                 </div>

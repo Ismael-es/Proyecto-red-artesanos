@@ -13,9 +13,26 @@ $datos=$conexionDB->ejecutarConsulta($sql);
 
 /*consulta de imagenes de albumnes */
 
-$sqlAlbum="SELECT album.titulo, COUNT(imagen.id_imagen) AS cantidadImagenes FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album=3";
+$sqlAlbum="SELECT imagen.id_album,album.titulo, COUNT(imagen.id_imagen) AS cantidadImagenes FROM album INNER JOIN imagen ON album.id_album=imagen.id_album WHERE album.id_usuario=1  GROUP BY  album.id_album, album.titulo";
 
 $imagenesAlbum=$conexionDB->ejecutarConsulta($sqlAlbum);
+
+
+/*traer imagenes desde un album para mostrar */
+
+
+if(isset($_GET['album'])){
+
+    $id_album=(int)$_GET['album'];
+
+    $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$id_album'";
+
+    $albumContenido=$conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+
+}
+
+
+
 
 $conexionDB->cerrar_conexion();
 
