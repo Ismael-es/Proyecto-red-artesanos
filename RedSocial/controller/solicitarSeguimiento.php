@@ -16,20 +16,13 @@
         if($datos[0]['id_usuario']==$verSeguidor[0]['id_usuario_seguido']){
             $seguidor=true;
 
-            if($verSeguidor[0]['estado']==1){
+            $estado= match ($verSeguidor[0]['estado']) { /* el match es como un switch() depende lo que me ingrese va a tomar un valor la variable */
+                1 => "pendiente",
+                2 => "aceptado",
+                3 => "rechazado",
+            };
 
-                $estado="pendiente";
-                
-
-            }elseif($verSeguidor[0]['estado']==2){
-
-                $estado="aceptado";
-
-            }elseif($verSeguidor[0]['estado']==3){
-
-                $estado="rechazado";
-            }
-    }
+        }
 
 }
 
