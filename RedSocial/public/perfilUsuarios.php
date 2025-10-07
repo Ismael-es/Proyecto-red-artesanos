@@ -36,6 +36,10 @@ if(empty($_SESSION['idUsuario'])){
         <div class="profile-card">
             <div class="row">
                 <div class="col-12 text-center">
+
+
+                
+
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" 
                          alt="Profile" class="profile-avatar">
                     
@@ -81,11 +85,30 @@ if(empty($_SESSION['idUsuario'])){
                     </div>
 
                     <form action="perfilUsuarios.php" method="post">
+
+                    <?php if($seguidor==false || $estado=="rechazado"){ ?>
                         <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
                             <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
                                  <i class="fas fa-user-plus"></i> Seguir
                              </button>
                         </div>  
+
+                        <?php }elseif($estado=="aceptado"){ ?>
+
+                            <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+                                    <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                                       <i class="fa-solid fa-user"></i> Siguiendo
+                                    </button>
+                            </div>
+
+                        <?php }elseif ($estado=="pendiente") { ?>
+                            <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+                                <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                                    <i class="fa-solid fa-user"></i> Cancelar Solicitud
+                                </button>
+                            </div>
+                        <?php } ?>
+
                     </form>
                     
                 </div>
@@ -94,19 +117,19 @@ if(empty($_SESSION['idUsuario'])){
 
         <ul class="nav nav-tabs nav-tabs-custom" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#photos" type="button">
+                <button class="nav-link <?php echo !isset($_GET['album']) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#photos" type="button">
                     <i class="fas fa-images"></i> Fotografías
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#albums" type="button">
+                <button class="nav-link <?php echo isset($_GET['album']) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#albums" type="button">
                     <i class="fas fa-folder"></i> Álbumes
                 </button>
             </li>
         </ul>
 
         <div class="tab-content">
-            <div class="tab-pane fade show active" id="photos" role="tabpanel">
+            <div class="tab-pane fade <?php echo !isset($_GET['album']) ? 'show active' : ''; ?>" id="photos" role="tabpanel">
                 <div class="gallery-wrapper">
                     <div class="photo-grid">
 
@@ -130,14 +153,14 @@ if(empty($_SESSION['idUsuario'])){
 
             <?php  ?>
 
-            <div class="tab-pane fade" id="albums" role="tabpanel">
+            <div class="tab-pane fade <?php echo isset($_GET['album']) ? 'show active' : ''; ?>" id="albums" role="tabpanel">
                 <div class="row g-4 mt-3 ">
                     
                     <?php if(isset($_GET['album'])){ ?>
 
                         <div class="mb-4">
                             <a href="perfilUsuarios.php" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left"></i> Volver a álbumes
+                                <i class="fas fa-arrow-left"></i> Volver
                             </a>
                         </div>
 
