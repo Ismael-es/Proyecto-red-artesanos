@@ -3,6 +3,8 @@ include "../logica/conexion.php";
 
 $conexionDB=new Conexion();
 
+
+
 /* todas las imágenes que se muestran en el perfil son públicas */
 
 $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad='publica'";
