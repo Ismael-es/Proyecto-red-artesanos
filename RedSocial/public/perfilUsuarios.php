@@ -2,9 +2,9 @@
 session_start();
 
 
-include "../controller/galeriaImagenes.php";
-include "../controller/solicitarSeguimiento.php";
 
+include "../controller/solicitarSeguimiento.php";
+include "../controller/galeriaImagenes.php";
 
 
 if(empty($_SESSION['idUsuario'])){
