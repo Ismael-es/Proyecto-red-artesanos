@@ -1,16 +1,9 @@
 <?php
-include "../logica/conexion.php";
+
 
 $conexionDB=new Conexion();
 
 
-
-/* todas las imágenes que se muestran en el perfil son públicas */
-
-$sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad='publica'";
-
-
-$datos=$conexionDB->ejecutarConsulta($sql);
 
 
 /*consulta de imagenes de albumnes */
@@ -32,7 +25,46 @@ if(isset($_GET['album'])){
     $albumContenido=$conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
 
 }
+/* dependiendo el estado del seguidor ya sea rechazado/aceptado/pendiente se le va a mostrar u ocultar las imagenes privadas */
 
+if($estado=="aceptado"){
+
+    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1";
+
+
+$datos=$conexionDB->ejecutarConsulta($sql);
+
+if(isset($_GET['album'])){
+
+    $id_album=(int)$_GET['album'];
+
+$sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$id_album'";
+
+    $albumContenido=$conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+
+}
+
+
+
+
+}else {
+
+    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad='publica'";
+
+
+$datos=$conexionDB->ejecutarConsulta($sql);
+
+ if(isset($_GET['album'])){
+
+    $id_album=(int)$_GET['album'];
+
+    $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$id_album' AND imagen.privacidad='publica'";
+
+    $albumContenido=$conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+}
+
+
+}
 
 
 
