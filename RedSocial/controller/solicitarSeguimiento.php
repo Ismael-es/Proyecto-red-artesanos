@@ -9,13 +9,13 @@ include "../logica/conexion.php";
 
     $idUsuarioSolicitaSeguir=$_SESSION['idUsuario'];
     
-    /* todas las imágenes que se muestran en el perfil son públicas */
+   
     
     $sqlVerSeguimento="SELECT seguimiento.estado,seguimiento.id_usuario_seguido, seguimiento.id_usuario_seguidor FROM seguimiento  WHERE id_usuario_seguidor='$idUsuarioSolicitaSeguir'";
 
     $verSeguidor=$conexionDB->ejecutarConsulta($sqlVerSeguimento);
 
-    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad='publica'";
+    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario  FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1";
 
 
     $datos=$conexionDB->ejecutarConsulta($sql);
@@ -39,27 +39,33 @@ include "../logica/conexion.php";
 
 }
 
+if(isset($_POST['accionBoton'])){
 
-if(isset($_POST['seguirBoton'])){
-
-
-
+    $accion=$_POST['accionBoton'];
     $idUsuarioSeguido=$datos[0]['id_usuario'];
     $idUsuarioSolicitaSeguir=$_SESSION['idUsuario'];
 
-    $sql="INSERT INTO seguimiento (id_usuario_seguido, id_usuario_seguidor) VALUES ('$idUsuarioSeguido','$idUsuarioSolicitaSeguir')";
-
-    $conexionDB->ejecutarInstruccion($sql);
-
-     $seguidor=true;
+    switch($accion){
+         case "seguirBoton":$sql="INSERT INTO seguimiento (id_usuario_seguido, id_usuario_seguidor,estado) VALUES ('$idUsuarioSeguido','$idUsuarioSolicitaSeguir','1')";
+                            $conexionDB->ejecutarInstruccion($sql);
+                            $seguidor=true;
+                            $estado="pendiente";
+                            break;
+        case "dejarSeguirBoton": $sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
+                             $conexionDB->ejecutarInstruccion($sql);
+                             $seguidor=false;
+                        
+                             break;
+        case "cancelarBoton":$sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
+                             $conexionDB->ejecutarInstruccion($sql);
+                             $seguidor=false;
+                             
+                             break;
+    }
 
    
 
-    $conexionDB->cerrar_conexion();
-
 }
-
-
 
 
 

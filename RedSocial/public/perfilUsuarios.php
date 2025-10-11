@@ -63,32 +63,28 @@ if(empty($_SESSION['idUsuario'])){
 
                     <div class="stats-container">
                         <div class="stat-item">
-                            <span class="stat-value">12.5K</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Seguidores</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">342</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Siguiendo</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">2.8M</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Me Gusta</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">156</span>
+                            <span class="stat-value"><?php echo $imagenesTotal[0]['cantidadImagenes']; ?></span>
                             <span class="stat-label">Fotografías</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">8.2M</span>
-                            <span class="stat-label">Vistas</span>
                         </div>
                     </div>
 
                     <form action="perfilUsuarios.php" method="post">
 
-                    <?php if($seguidor==false || $estado=="rechazado"){ ?>
+                    <?php if($seguidor==false){ ?>
                         <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                            <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                            <button name="accionBoton" value="seguirBoton" class="btn btn-action btn-primary-custom" >
                                  <i class="fas fa-user-plus"></i> Seguir
                              </button>
                         </div>  
@@ -96,15 +92,15 @@ if(empty($_SESSION['idUsuario'])){
                         <?php }elseif($estado=="aceptado"){ ?>
 
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                                    <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                                    <button name="accionBoton" value="dejarSeguirBoton" class="btn btn-action btn-primary-custom" >
                                        <i class="fa-solid fa-user"></i> Siguiendo
                                     </button>
                             </div>
 
                         <?php }elseif ($estado=="pendiente") { ?>
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                                <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
-                                    <i class="fa-solid fa-user"></i> Cancelar Solicitud
+                                <button name="accionBoton" value="cancelarBoton" class="btn btn-action btn-primary-custom" >
+                                    <i class="fa-solid fa-user"></i> Cancelar solicitud
                                 </button>
                             </div>
                         <?php } ?>

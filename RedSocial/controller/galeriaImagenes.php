@@ -12,8 +12,14 @@ $sqlAlbum="SELECT imagen.id_album,album.titulo, COUNT(imagen.id_imagen) AS canti
 
 $imagenesAlbum=$conexionDB->ejecutarConsulta($sqlAlbum);
 
+/* cantidad de imagenes en total de la persona */
 
-/*traer imagenes desde un album para mostrar solo si hace click en determinad */
+$sqlImagenes="SELECT  COUNT(imagen.id_imagen) AS cantidadImagenes FROM imagen WHERE imagen.id_usuario=1";
+
+$imagenesTotal=$conexionDB->ejecutarConsulta($sqlImagenes);
+
+
+/*traer imagenes desde un album para mostrar solo si hace click en determinado album */
 
 
 if(isset($_GET['album'])){
@@ -49,7 +55,7 @@ $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER
 
 }else {
 
-    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad='publica'";
+    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1 AND imagen.privacidad=1";
 
 
 $datos=$conexionDB->ejecutarConsulta($sql);
@@ -58,7 +64,7 @@ $datos=$conexionDB->ejecutarConsulta($sql);
 
     $id_album=(int)$_GET['album'];
 
-    $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$id_album' AND imagen.privacidad='publica'";
+    $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$id_album' AND imagen.privacidad=1";
 
     $albumContenido=$conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
 }
