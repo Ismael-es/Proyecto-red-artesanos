@@ -60,7 +60,7 @@ class Conexion{
         }
         } catch (Exception $e) {
             echo "Error de consulta".$e->getMessage();
-            return false;
+             return [];
         }
        
     }

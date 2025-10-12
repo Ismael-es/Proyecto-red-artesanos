@@ -58,7 +58,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                     <div>
                         <label>
                             <i class='bx bx-user' ></i>
-                            <input type="text" placeholder="Nombre" name="nombre"  required pattern="^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$" id="nombreVerificar">
+                            <input type="text" placeholder="Nombre" name="nombre"  required pattern="^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$" id="nombreVerificar" value="<?php echo isset($_SESSION['datos_correctos']['nombre']) ? $_SESSION['datos_correctos']['nombre']: ''; ?>">
                            
                         </label>
                         <div class="alerta-nombre" style="display: <?php echo isset($_SESSION['errores_registro']['nombre']) ? 'block' : 'none'; ?>;">
@@ -81,7 +81,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                     <div>
                         <label >
                             <i class='bx bx-envelope' ></i>
-                            <input type="email" placeholder="Correo Electronico" name="gmail" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" id="gmailVerificar">
+                            <input type="email" placeholder="Correo Electronico" name="gmail" required  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" id="gmailVerificar" value="<?php echo isset($_SESSION['datos_correctos']['gmail']) ? $_SESSION['datos_correctos']['gmail']: ''; ?>">
                         </label>
 
                           <div class="alerta-gmail"  style="display: <?php echo isset($_SESSION['errores_registro']['gmail']) ? 'block' : 'none'; ?>;">

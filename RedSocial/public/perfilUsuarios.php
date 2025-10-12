@@ -5,7 +5,7 @@ session_start();
 
 include "../controller/solicitarSeguimiento.php";
 include "../controller/galeriaImagenes.php";
-
+include "../controller/datosUsuarios.php";
 
 if(empty($_SESSION['idUsuario'])){
 
@@ -14,6 +14,9 @@ if(empty($_SESSION['idUsuario'])){
 
 }
 
+if(isset($_POST['cerrar'])){ //cierra la session
+    include "../logica/cerrar_session.php";
+}
 
 
 
@@ -37,28 +40,30 @@ if(empty($_SESSION['idUsuario'])){
             <div class="row">
                 <div class="col-12 text-center">
 
-
+                       
                 
+                <?php foreach ($datosUsuario as $info) { ?>
 
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" 
                          alt="Profile" class="profile-avatar">
                     
                     
                     <h2 class="mt-3 mb-0">
-                        <?php echo $datos[0]['nombre']; ?>
+                        <?php echo $info['nombre'];?>
+                        <?php echo $info['apellido']; ?>
                        
                     </h2>
                     
                     <p class="text-muted">
-                        <i class="fas fa-map-marker-alt"></i> 
-                        Buenos Aires, Argentina
+                       <i class="fa fa-plane" aria-hidden="true"></i>
+                        <?php echo $info['interes']; ?>
                     </p>
                     
                     <p class="mt-3 mb-0">
-                        Fotógrafo especializado en paisajes y naturaleza. Capturando la belleza 
-                        del mundo a través de mi lente desde hace más de 15 años.
+                        <?php echo $info['antecedentes'] ?>
                     </p>
 
+                    <?php } ?>
                  
 
                     <div class="stats-container">
@@ -104,6 +109,9 @@ if(empty($_SESSION['idUsuario'])){
                                 </button>
                             </div>
                         <?php } ?>
+
+
+                         <input type="submit" value="cerrar" name="cerrar">
 
                     </form>
                     
