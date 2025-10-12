@@ -27,10 +27,14 @@ if (isset($_POST['enviarRegistro'])) {
    
     if (!preg_match("/^[A-Za-zÀ-ÿÑñ]+(?:\s[A-Za-zÀ-ÿÑñ]+)*$/", $nombre)) {
         $errores['nombre'] = "Ingrese bien los datos del nombre";
+    }else{
+        $_SESSION['datos_correctos']['nombre']=$nombre;
     }
 
      if (!filter_var($gmail, FILTER_VALIDATE_EMAIL)) {
         $errores['gmail'] = "Ingrese bien los datos del mail";
+    }else{
+         $_SESSION['datos_correctos']['gmail']=$gmail;
     }
 
     if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/", $contraseña)) {
@@ -52,6 +56,8 @@ if (isset($_POST['enviarRegistro'])) {
     if ($check_de_mail && count($check_de_mail) > 0) {
         $_SESSION['error_mail'] = "Este email ya ha sido registrado";
         $_SESSION['mostrar_formulario'] = 'registro';
+          $_SESSION['datos_correctos']['nombre'] = $nombre;
+        
     
       
     } else {
@@ -61,6 +67,8 @@ if (isset($_POST['enviarRegistro'])) {
 
         $_SESSION['exito_registro'] = "Te registraste correctamente";
         $_SESSION['mostrar_formulario'] = 'registro'; 
+          unset($_SESSION['datos_correctos']);
+
         $conexionBD->cerrar_conexion();
 
        

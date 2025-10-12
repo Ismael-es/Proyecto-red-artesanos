@@ -5,7 +5,7 @@ session_start();
 
 include "../controller/solicitarSeguimiento.php";
 include "../controller/galeriaImagenes.php";
-
+include "../controller/datosUsuarios.php";
 
 if(empty($_SESSION['idUsuario'])){
 
@@ -14,6 +14,9 @@ if(empty($_SESSION['idUsuario'])){
 
 }
 
+if(isset($_POST['cerrar'])){ //cierra la session
+    include "../logica/cerrar_session.php";
+}
 
 
 
@@ -37,58 +40,56 @@ if(empty($_SESSION['idUsuario'])){
             <div class="row">
                 <div class="col-12 text-center">
 
-
+                       
                 
+                <?php foreach ($datosUsuario as $info) { ?>
 
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" 
                          alt="Profile" class="profile-avatar">
                     
                     
                     <h2 class="mt-3 mb-0">
-                        <?php echo $datos[0]['nombre']; ?>
+                        <?php echo $info['nombre'];?>
+                        <?php echo $info['apellido']; ?>
                        
                     </h2>
                     
                     <p class="text-muted">
-                        <i class="fas fa-map-marker-alt"></i> 
-                        Buenos Aires, Argentina
+                       <i class="fa fa-plane" aria-hidden="true"></i>
+                        <?php echo $info['interes']; ?>
                     </p>
                     
                     <p class="mt-3 mb-0">
-                        Fotógrafo especializado en paisajes y naturaleza. Capturando la belleza 
-                        del mundo a través de mi lente desde hace más de 15 años.
+                        <?php echo $info['antecedentes'] ?>
                     </p>
 
+                    <?php } ?>
                  
 
                     <div class="stats-container">
                         <div class="stat-item">
-                            <span class="stat-value">12.5K</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Seguidores</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">342</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Siguiendo</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">2.8M</span>
+                            <span class="stat-value">N/A</span>
                             <span class="stat-label">Me Gusta</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">156</span>
+                            <span class="stat-value"><?php echo $imagenesTotal[0]['cantidadImagenes']; ?></span>
                             <span class="stat-label">Fotografías</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">8.2M</span>
-                            <span class="stat-label">Vistas</span>
                         </div>
                     </div>
 
                     <form action="perfilUsuarios.php" method="post">
 
-                    <?php if($seguidor==false || $estado=="rechazado"){ ?>
+                    <?php if($seguidor==false){ ?>
                         <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                            <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                            <button name="accionBoton" value="seguirBoton" class="btn btn-action btn-primary-custom" >
                                  <i class="fas fa-user-plus"></i> Seguir
                              </button>
                         </div>  
@@ -96,18 +97,21 @@ if(empty($_SESSION['idUsuario'])){
                         <?php }elseif($estado=="aceptado"){ ?>
 
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                                    <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
+                                    <button name="accionBoton" value="dejarSeguirBoton" class="btn btn-action btn-primary-custom" >
                                        <i class="fa-solid fa-user"></i> Siguiendo
                                     </button>
                             </div>
 
                         <?php }elseif ($estado=="pendiente") { ?>
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                                <button name="seguirBoton" class="btn btn-action btn-primary-custom" >
-                                    <i class="fa-solid fa-user"></i> Cancelar Solicitud
+                                <button name="accionBoton" value="cancelarBoton" class="btn btn-action btn-primary-custom" >
+                                    <i class="fa-solid fa-user"></i> Cancelar solicitud
                                 </button>
                             </div>
                         <?php } ?>
+
+
+                         <input type="submit" value="cerrar" name="cerrar">
 
                     </form>
                     
