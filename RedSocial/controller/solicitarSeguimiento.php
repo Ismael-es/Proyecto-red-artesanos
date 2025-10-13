@@ -1,11 +1,11 @@
 <?php
 
-include "../logica/conexion.php";
+
 
     $conexionDB=new Conexion();
 
     $seguidor=false;
-    $estado="";
+    $estado="vacio";
 
     $idUsuarioSolicitaSeguir=$_SESSION['idUsuario'];
     
@@ -54,13 +54,14 @@ if(isset($_POST['accionBoton'])){
         case "dejarSeguirBoton": $sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
                              $conexionDB->ejecutarInstruccion($sql);
                              $seguidor=false;
-                             header("Location: ../public/perfilUsuarios.php");
+                             $estado="vacio";
+                            header("Location: ../public/perfilUsuarios.php");
                         
                              break;
         case "cancelarBoton":$sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
                              $conexionDB->ejecutarInstruccion($sql);
                              $seguidor=false;
-                             
+                            $estado="vacio";
                              break;
     }
 

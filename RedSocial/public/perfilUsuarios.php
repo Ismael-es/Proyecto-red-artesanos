@@ -1,11 +1,10 @@
 <?php
 session_start();
 
-
-
+require_once "../logica/conexion.php";
 include "../controller/solicitarSeguimiento.php";
-include "../controller/galeriaImagenes.php";
-include "../controller/datosUsuarios.php";
+include "../controller/controladorImagenes.php";
+include "../controller/controladorDatosUsuarios.php";
 
 if(empty($_SESSION['idUsuario'])){
 
@@ -17,6 +16,7 @@ if(empty($_SESSION['idUsuario'])){
 if(isset($_POST['cerrar'])){ //cierra la session
     include "../logica/cerrar_session.php";
 }
+
 
 
 
@@ -133,7 +133,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
         </ul>
 
         <div class="tab-content">
-            <div class="tab-pane fade <?php echo !isset($_GET['album']) ? 'show active' : ''; ?>" id="photos" role="tabpanel">
+            <div class="tab-pane fade mt-5 <?php echo !isset($_GET['album']) ? 'show active' : ''; ?>" id="photos" role="tabpanel">
                 <div class="gallery-wrapper">
                     <div class="photo-grid">
 
