@@ -13,9 +13,6 @@ if(empty($_SESSION['idUsuario'])){
 
 }
 
-if(isset($_POST['cerrar'])){ //cierra la session
-    include "../logica/cerrar_session.php";
-}
 
 
 
@@ -44,7 +41,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                 
                 <?php foreach ($datosUsuario as $info) { ?>
 
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" 
+                    <img src="<?php echo "../public/resources/imagenesPerfil/default.png"; ?>" 
                          alt="Profile" class="profile-avatar">
                     
                     
@@ -55,7 +52,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                     </h2>
                     
                     <p class="text-muted">
-                       <i class="fa fa-plane" aria-hidden="true"></i>
+                       <i class="fa fa-tag" aria-hidden="true"></i>
                         <?php echo $info['interes']; ?>
                     </p>
                     
@@ -85,7 +82,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                         </div>
                     </div>
 
-                    <form action="perfilUsuarios.php" method="post">
+                    <form  method="post">
 
                     <?php if($seguidor==false){ ?>
                         <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
@@ -97,7 +94,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                         <?php }elseif($estado=="aceptado"){ ?>
 
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                                    <button name="accionBoton" value="dejarSeguirBoton" class="btn btn-action btn-primary-custom" >
+                                    <button class="btn btn-action btn-primary-custom" >
                                        <i class="fa-solid fa-user"></i> Siguiendo
                                     </button>
                             </div>
@@ -111,7 +108,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                         <?php } ?>
 
 
-                         <input type="submit" value="cerrar" name="cerrar">
+                    
 
                     </form>
                     
