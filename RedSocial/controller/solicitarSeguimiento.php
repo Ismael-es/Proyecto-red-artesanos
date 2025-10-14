@@ -15,7 +15,7 @@
 
     $verSeguidor=$conexionDB->ejecutarConsulta($sqlVerSeguimento);
 
-    $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario  FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario=1";
+    $sql="SELECT id_usuario FROM usuario WHERE id_usuario=1";
 
 
     $datos=$conexionDB->ejecutarConsulta($sql);
