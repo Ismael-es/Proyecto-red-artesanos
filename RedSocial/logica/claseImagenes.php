@@ -35,11 +35,11 @@ class ContenidoImagen{
 
     }
 
-    public function getImagenesAlbum($idAlbum,$estado=null){
+    public function getImagenesAlbum($idAlbum,$idUsuario,$estado=null){
 
-        /*traer imagenes desde un album para mostrar solo si hace click en determinado album */
-       if($estado==null){
-        $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$idAlbum'";
+        /*traer imagenes desde un album para mostrar solo si hace click en determinado album y para traer las imaganes del album del perfil propio */
+       if($idUsuario==$_SESSION['idUsuario']){
+        $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$idAlbum' AND album.id_usuario='$idUsuario'";
 
         $albumContenido=$this->conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
 
@@ -72,16 +72,18 @@ class ContenidoImagen{
     public function getImagenesEstado($idUsuario,$estado=null){
 
         
-        if($estado==null){
+        /* trae todas las imagaenes para mostrar dependiendo el estado, en caso de querer mostrar las imaganes del perfil propio a estado lo inicializa como NULL */
+
+        if($idUsuario==$_SESSION['idUsuario']){
 
             $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario='$idUsuario'";
 
 
-        $datos=$this->conexionDB->ejecutarConsulta($sql);
+            $datos=$this->conexionDB->ejecutarConsulta($sql);
 
        
 
-        return $datos;
+             return $datos;
 
 
         }

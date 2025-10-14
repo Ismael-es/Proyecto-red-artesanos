@@ -55,7 +55,7 @@ if(empty($_SESSION['idUsuario'])){
                 <div class="row align-items-center g-3">
                     <div class="col-auto">
                         <div class="avatar-wrapper">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" 
+                            <img src="<?php echo "../public/resources/imagenesPerfil/default.png"; ?>" 
                                  alt="Avatar" class="avatar-solicitud">
                             <div class="avatar-badge">
                                 <i class="fas fa-star text-white"></i>

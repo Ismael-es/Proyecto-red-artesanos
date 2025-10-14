@@ -51,13 +51,6 @@ if(isset($_POST['accionBoton'])){
                             $seguidor=true;
                             $estado="pendiente";
                             break;
-        case "dejarSeguirBoton": $sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
-                             $conexionDB->ejecutarInstruccion($sql);
-                             $seguidor=false;
-                             $estado="vacio";
-                            header("Location: ../public/perfilUsuarios.php");
-                        
-                             break;
         case "cancelarBoton":$sql="DELETE FROM seguimiento WHERE seguimiento.id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND seguimiento.id_usuario_seguido='$idUsuarioSeguido'";
                              $conexionDB->ejecutarInstruccion($sql);
                              $seguidor=false;

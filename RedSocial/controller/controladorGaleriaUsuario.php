@@ -14,7 +14,7 @@ $imagenesTotal=$claseImagen->getTotalImagenes($idUsuario);
 if(isset($_GET['album'])){
     $idAlbum=(int)$_GET['album'];
 
-    $albumContenido=$claseImagen->getImagenesAlbum($idAlbum);
+    $albumContenido=$claseImagen->getImagenesAlbum($idAlbum,$idUsuario);
 
 }
 
