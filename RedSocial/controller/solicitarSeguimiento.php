@@ -15,7 +15,7 @@
 
     $verSeguidor=$conexionDB->ejecutarConsulta($sqlVerSeguimento);
 
-    $sql="SELECT id_usuario FROM usuario WHERE id_usuario=1"; /* aca va el get del id del usuario del perfil */
+    $sql="SELECT id_usuario FROM usuario WHERE id_usuario=1"; /*  */
 
 
     $datos=$conexionDB->ejecutarConsulta($sql);
