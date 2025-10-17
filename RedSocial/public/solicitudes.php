@@ -3,7 +3,7 @@ session_start();
 
 
 require_once "../logica/conexion.php";
-include "../controller/controladorSolicitudes.php";
+include "../controller/Solicitudes.php";
 
 
 

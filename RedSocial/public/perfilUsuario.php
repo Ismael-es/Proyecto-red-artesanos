@@ -2,8 +2,8 @@
 session_start();
 
 require_once "../logica/conexion.php";
-include "../controller/controladorGaleriaUsuario.php";
-include "../controller/controladorDatosPerfil.php";
+include "../controller/GaleriaUsuario.php";
+include "../controller/DatosPerfil.php";
 
 if(empty($_SESSION['idUsuario'])){
 
