@@ -29,7 +29,7 @@ class ContenidoImagen{
 
         $sqlImagenes="SELECT  COUNT(imagen.id_imagen) AS cantidadImagenes FROM imagen WHERE imagen.id_usuario='$idUsuario'";
 
-        $imagenesTotal=$this->conexionDB->ejecutarConsulta($sqlImagenes);
+        $imagenesTotal=$this->conexionDB->ejecutarConsulta($sqlImagenes); /* aca se hace la consulta */
 
         return $imagenesTotal;
 
