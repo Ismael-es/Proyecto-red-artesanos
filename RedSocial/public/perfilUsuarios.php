@@ -4,7 +4,7 @@ session_start();
 require_once "../logica/conexion.php";
 include "../controller/solicitarSeguimiento.php";
 include "../controller/controladorImagenes.php";
-include "../controller/controladorDatosUsuarios.php";
+include "../controller/DatosUsuarios.php";
 
 if(empty($_SESSION['idUsuario'])){
 
