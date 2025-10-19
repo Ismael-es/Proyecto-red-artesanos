@@ -5,9 +5,6 @@
 include "../controller/register_login.php";
 
 
-if(isset($_POST['cerrar'])){ //cierra la session
-    include "../logica/cerrar_session.php";
-}
 
 ?>
 
@@ -122,7 +119,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                    
                     <input type="submit" value="Registrarse" name="enviarRegistro" id="btn-registrarse">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
-                     <input type="submit" value="cerrar" name="cerrar">
+                   
                    
                 </form>
 
