@@ -12,6 +12,9 @@ class Conexion{
         try{
             $this->conexion=mysqli_connect($this->servidor,$this->usuario,$this->contraseña,$this->base_datos); // conexion a la base de datos
 
+            if (!$this->conexion) {
+                throw new Exception("Error al intentar conectarse: " . mysqli_connect_error());
+            }
          
         }catch(Exception $e){
             echo "ERROR DE CONEXION". $e->getMessage(); //hubo un error de conexion
