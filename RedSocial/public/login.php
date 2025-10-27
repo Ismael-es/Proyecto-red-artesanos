@@ -192,7 +192,9 @@ include "../controller/register_login.php";
                     </div>
                     <input type="submit" value="Iniciar Sesión" name="enviarLogin" id="btn-iniciarSesion">
                     <div class="alerta-error">Todos los campos son obligatorios</div>
-                   <a href="recuperarContraseña.php">¿Olvidaste tu contraseña ?</a>
+                    <a href="recuperarContraseña.php" class="d-block text-center mt-3 text-decoration-none fw-semibold text-primary">
+                         <i class='bx bx-lock-open me-1'></i>¿Olvidaste tu contraseña?
+                    </a>
                    
                 </form>
             </div>

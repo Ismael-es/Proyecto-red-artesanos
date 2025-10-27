@@ -16,7 +16,7 @@ include "../controller/register_login.php";
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../assets/estilosRecuperarContraseña.css">
+     <link rel="stylesheet" href="../assets/estilosRecuperarContraseña.css?v=<?php echo time(); ?>">
     <title>Recuperar Contraseña</title>
 
 </head>
@@ -196,7 +196,7 @@ include "../controller/register_login.php";
     </div>
 
 
-    <script src="../assets/funcionalidadesRC.js"> <script>
+    <script src="../assets/funcionalidadesRC.js"> </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
