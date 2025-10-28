@@ -1,3 +1,20 @@
+
+<?php
+session_start();
+
+
+include "../controller/galeriaImagenes.php";
+include "../controller/solicitarSeguimiento.php";
+
+
+if(empty($_SESSION['idUsuario'])){
+
+    header("Location: ../public/login.php");
+    exit();
+
+}
+
+?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
 <head>
@@ -11,22 +28,41 @@
     </style>
 </head>
 <body>
+   <body>
     <div class="card p-4" style="width: 25rem;">
         <h1 class="h3 mb-3 text-center">Crear Álbum</h1>
-        <form action="SubirAlbum.php" method="POST" enctype="multipart/form-data">
+        <form action="..\logica\SubirAlbum.php" method="POST" enctype="multipart/form-data">
+            
             <div class="mb-3">
                 <label for="albumTitle" class="form-label">Título del Álbum</label>
                 <input type="text" class="form-control" id="albumTitle" name="albumTitle" required>
             </div>
-            <div class="mb-4">
-                <label for="albumImages" class="form-label">Imágenes (hasta 20)</label>
+            
+            <div class="mb-3"> <label for="albumImages" class="form-label">Imágenes (hasta 20)</label>
                 <input type="file" class="form-control" id="albumImages" name="albumImages[]" multiple required accept="image/*">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Visibilidad de las fotos:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="visibilidad" id="visibilidadPublico" value="1" checked>
+                    <label class="form-check-label" for="visibilidadPublico">
+                        Público
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="visibilidad" id="visibilidadPrivado" value="2">
+                    <label class="form-check-label" for="visibilidadPrivado">
+                        Privado
+                    </label>
+                </div>
             </div>
             <div class="d-grid">
                 <button type="submit" class="btn btn-outline-light">Subir Álbum</button>
             </div>
         </form>
     </div>
+</body>
 
     <script>
         const fileInput = document.getElementById('albumImages');

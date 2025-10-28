@@ -25,27 +25,27 @@ class Conexion{
         return $this->conexion;
     }
 
-    public function ejecutarInstruccion($instruccion){
-        try{
+ public function ejecutarInstruccion($instruccion) {
+    try {
+        $resultado = mysqli_query($this->conexion, $instruccion);
 
-        if(mysqli_query($this->conexion,$instruccion)){ // le paso la conexion y la consulta que viene por parametros
-        $id=mysqli_insert_id($this->conexion);
-
-        if($id>0)return $id; else return true;
-        
-
-        }else{
-            throw new Exception("Error de procesamiento", 1);
+        if ($resultado === false) {
+            $error_mysql = mysqli_error($this->conexion);
+            throw new Exception("Error en la consulta SQL: " . $error_mysql);
+        } else {
+            $id = mysqli_insert_id($this->conexion);
             
+            if ($id > 0) {
+                return $id; 
+            } else {
+                return true; 
+            }
         }
-
-        }catch(Exception $e){
-            echo "Error al intentar ejecutar instruccion".$e->getMessage();
-            return false;
-        }
-    
-
+    } catch (Exception $e) {
+        echo $e->getMessage(); 
+        return false;
     }
+}
 
     public function ejecutarConsulta($instruccion){
         $sentencia=mysqli_query($this->conexion,$instruccion);
