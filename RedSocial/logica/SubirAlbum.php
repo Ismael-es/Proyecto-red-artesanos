@@ -38,7 +38,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
             $nuevoFileName = uniqid('img-', true) . '.' . $fileExtension;
             $destination = $directorio . $nuevoFileName;
             $visibilidad = (int)$_POST["visibilidad"];
-            $titulo = "hola"; 
+            $titulo = ""; 
             
             if (move_uploaded_file($fileTempNombre, $destination)) {
                 $conexion->ejecutarInstruccion(
