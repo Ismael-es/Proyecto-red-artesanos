@@ -1,0 +1,231 @@
+<?php
+
+require_once "../logica/conexion.php";
+
+class ContenidoImagen{
+
+
+    private $conexionDB;
+
+    public function __construct(){
+       $this->conexionDB=new Conexion();
+    }
+
+    public function getCantidadImagenesAlbum($idUsuario){
+        /*consulta de imagenes de albumnes */
+
+        $sqlAlbum="SELECT imagen.id_album,album.titulo, COUNT(imagen.id_imagen) AS cantidadImagenes FROM album INNER JOIN imagen ON album.id_album=imagen.id_album WHERE album.id_usuario='$idUsuario'  GROUP BY  album.id_album, album.titulo";
+
+        $imagenesAlbum=$this->conexionDB->ejecutarConsulta($sqlAlbum);
+
+        return $imagenesAlbum;
+
+    }
+
+    public function getTotalImagenes($idUsuario){
+
+        
+        /* cantidad de imagenes en total de la persona */
+
+        $sqlImagenes="SELECT  COUNT(imagen.id_imagen) AS cantidadImagenes FROM imagen WHERE imagen.id_usuario='$idUsuario'";
+
+        $imagenesTotal=$this->conexionDB->ejecutarConsulta($sqlImagenes); /* aca se hace la consulta */
+
+        return $imagenesTotal;
+
+    }
+
+    public function getImagenesAlbum($idAlbum,$idUsuario,$estado=null){
+
+        /*traer imagenes desde un album para mostrar solo si hace click en determinado album y para traer las imaganes del album del perfil propio */
+       if($idUsuario==$_SESSION['idUsuario']){
+        $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$idAlbum' AND album.id_usuario='$idUsuario'";
+
+        $albumContenido=$this->conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+
+        return $albumContenido;
+       }
+         
+
+        if($estado=="aceptado"){
+
+         $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$idAlbum'";
+
+        $albumContenido=$this->conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+
+        return $albumContenido;
+
+        }else{
+
+            $sqlImagenesDeUnAlbum="SELECT imagen.url_imagen, imagen.titulo FROM imagen INNER JOIN album ON imagen.id_album=album.id_album WHERE imagen.id_album='$idAlbum' AND imagen.privacidad=1";
+
+             $albumContenido=$this->conexionDB->ejecutarConsulta($sqlImagenesDeUnAlbum);
+
+             return $albumContenido;
+
+        }
+
+      
+
+    }
+
+    public function getImagenesEstado($idUsuario,$estado=null){
+
+        
+        /* trae todas las imagaenes para mostrar dependiendo el estado, en caso de querer mostrar las imaganes del perfil propio a estado lo inicializa como NULL */
+
+        if($idUsuario==$_SESSION['idUsuario']){
+
+            $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario='$idUsuario'";
+
+
+            $datos=$this->conexionDB->ejecutarConsulta($sql);
+
+       
+
+             return $datos;
+
+
+        }
+
+
+        if($estado=="aceptado"){
+          
+
+         $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario='$idUsuario'";
+
+
+        $datos=$this->conexionDB->ejecutarConsulta($sql);
+
+       
+
+        return $datos;
+
+        }else{
+
+            $sql="SELECT imagen.url_imagen, imagen.titulo, usuario.nombre,usuario.id_usuario FROM imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario WHERE imagen.id_usuario='$idUsuario' AND imagen.privacidad=1";
+
+
+            $datos=$this->conexionDB->ejecutarConsulta($sql);
+
+             
+
+            return $datos;
+            
+
+        }
+
+        
+    }
+
+
+    public function __destruct(){
+        
+    }
+
+
+
+
+
+
+
+    //funciones ema 
+    function obtenerImagenes($id_usuario,$cant=null) {
+        if($cant){
+            $sql = "SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre AS autor, imagen.titulo, imagen.privacidad
+            FROM imagen
+            JOIN usuario ON imagen.id_usuario = usuario.id_usuario
+            LEFT JOIN seguimiento 
+                ON seguimiento.id_usuario_seguido = usuario.id_usuario
+                AND seguimiento.id_usuario_seguidor = $id_usuario
+            WHERE imagen.privacidad = 1 
+            OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor IS NOT NULL)
+            ORDER BY imagen.fecha DESC
+            LIMIT $cant";
+        }else{
+            $sql = "
+            SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre AS autor, imagen.titulo, imagen.privacidad
+            FROM imagen
+            JOIN usuario ON imagen.id_usuario = usuario.id_usuario
+            LEFT JOIN seguimiento 
+                ON seguimiento.id_usuario_seguido = usuario.id_usuario
+                AND seguimiento.id_usuario_seguidor = $id_usuario
+            WHERE (imagen.privacidad = 1)
+            OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor = $id_usuario)
+            ORDER BY imagen.fecha DESC
+            ";
+        }
+        $imagenes = $this->conexionDB->ejecutarConsulta($sql);
+        return $imagenes;
+    }
+    function mostrarGaleria($imagenes) {// Preguntar por la la conexion (se abre 2 veces) 
+        $id_usuario = $_SESSION['idUsuario'];
+        $numCols = 4;
+        $cols = array_fill(0, $numCols, '');
+        $db = new Conexion();
+        $conn = $this->conexionDB->getConexion();
+        foreach ($imagenes as $index => $img) {
+            $colIndex = $index % $numCols;
+            $id_imagen = $img['id_imagen'];
+
+            //Consulta si ya dio like
+            $sql_like = "SELECT 1 FROM likes WHERE id_usuario = $id_usuario AND id_imagen = $id_imagen";
+            $resultado = $this->conexionDB->ejecutarConsulta($sql_like);
+
+            // Si hay resultados, el usuario ya dio like
+            $yaDioLike = count($resultado) > 0;
+            $icono = $yaDioLike ? "favorite" : "favorite_border";
+
+
+            $cols[$colIndex] .= "
+                <div class='img-card'>
+                    <img src='" . $img['url_imagen'] . "' 
+                        alt='" . $img['titulo'] . "' 
+                        class='masonry-img'
+                        data-autor-id='" . $img['id_usuario'] . "'
+                        data-autor-nombre='" . $img['autor'] . "'
+                        data-autor-perfil='" . $this->obtenerFotoPerfil($img['id_usuario']) . "'>
+                    <div class='img-overlay'>
+                        <div class='img-title'>" . $img['titulo'] . "</div>
+                        <div class='actions'>
+                            <button class='btn like' data-id='" . $img['id_imagen'] . "'>
+                                <i class='material-icons'>{$icono}</i>
+                            </button>
+                        </div>
+                    </div>
+                </div>";
+
+        }
+        $db->cerrar_conexion();
+
+        echo "<div id='masonry'>";
+        foreach ($cols as $col) echo "<div class='column'>$col</div>";
+        echo "</div>";
+    }
+    function obtenerFotoPerfil($id_usuario) {
+        //obtiene la imagen del usuario de $id_usuario
+        $sql = "SELECT url_img 
+                FROM img_perfil 
+                WHERE id_imagen_perfil = (
+                    SELECT img_perfil_actual 
+                    FROM usuario 
+                    WHERE id_usuario = $id_usuario
+                )";
+        $rows=$this->conexionDB->ejecutarConsulta($sql);
+        if (!empty($rows)) {
+            return $rows[0]['url_img']; 
+        } else {
+            return "resources/imagenesPerfil/default.png"; // imagen por defecto
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+?>
