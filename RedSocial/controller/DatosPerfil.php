@@ -13,5 +13,7 @@ $usuarioSeguidores=$datosUser->getSeguidoresUsuario($idUsuario);
 
 $usuarioSeguidos=$datosUser->getSeguidosUsuario($idUsuario);
 
+$usuarioLikes=$datosUser->getLikesUsuario($idUsuario);
+
  unset($datosUser);
 ?>
