@@ -11,8 +11,8 @@ exit();
 
 $db = new Conexion(); 
 $conexion = $db->getConexion(); 
-
-$id_usuario_actual = $_SESSION['idUsuario']; 
+ 
+$id_usuario_actual = $_SESSION['idUsuario']; /* se agrego el id del usuario */
 
 $mensaje = ""; 
 
