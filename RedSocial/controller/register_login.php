@@ -8,9 +8,9 @@ include "../logica/claseUsuario.php";
 if (isset($_POST['enviarRegistro'])) {
     $conexionBD = new Conexion();
 
-    $nombre = $_POST['nombre'];
-    $gmail =  $_POST['gmail'];
-    $contraseña = $_POST['contraseña'];
+    $nombre =  trim($_POST['nombre']);
+    $gmail = trim($_POST['gmail']);
+    $contraseña = trim(['contraseña']);
 
     $errores=[];
 
@@ -47,9 +47,9 @@ if (isset($_POST['enviarRegistro'])) {
 
     }else{
 
-         $nombre = mysqli_real_escape_string($conexionBD->getConexion(),$_POST['nombre']);
-    $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['gmail']);
-    $contraseña = password_hash($_POST['contraseña'], PASSWORD_DEFAULT);
+         $nombre = mysqli_real_escape_string($conexionBD->getConexion(),$nombre);
+    $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$gmail);
+    $contraseña = password_hash($contraseña, PASSWORD_DEFAULT);
 
     $check_de_mail = $conexionBD->ejecutarConsulta("SELECT `email` FROM `usuario` WHERE email='$gmail'");
 
@@ -82,8 +82,8 @@ if (isset($_POST['enviarRegistro'])) {
 if (isset($_POST['enviarLogin'])) {
     $conexionBD = new Conexion();
 
-    $gmail =  $_POST['gmailLogin'];
-    $contraseña =  $_POST['contraseñaLogin'];
+    $gmail =  trim($_POST['gmailLogin']);
+    $contraseña =  trim($_POST['contraseñaLogin']);
 
     $erroresLogin=[];
 
@@ -109,8 +109,8 @@ if (isset($_POST['enviarLogin'])) {
 
     }else{
 
-        $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['gmailLogin']);
-    $contraseña =  mysqli_real_escape_string($conexionBD->getConexion(),$_POST['contraseñaLogin']);
+        $gmail =  mysqli_real_escape_string($conexionBD->getConexion(),$gmail);
+    $contraseña =  mysqli_real_escape_string($conexionBD->getConexion(),$contraseña);
 
     $sql = "SELECT * FROM `usuario` WHERE email='$gmail'";
     $datos = $conexionBD->ejecutarConsulta($sql); 

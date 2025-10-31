@@ -38,6 +38,16 @@ require_once "../logica/conexion.php";
         return $resultado;
 
     }
+
+    public function getLikesUsuario($idUsuario){
+
+       $sql="SELECT COUNT(likes.id_imagen) as cantidadLikes FROM likes INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen WHERE imagen.id_usuario='$idUsuario'";
+
+       $resultado=$this->conexionDB->ejecutarConsulta($sql);
+
+       return $resultado;
+
+    }
     
     public function __destruct(){
         

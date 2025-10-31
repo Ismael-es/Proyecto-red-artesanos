@@ -91,12 +91,18 @@ if(isset($_POST['cerrar'])){ //cierra la session
                     </div>
 
                     <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                        <button class="btn btn-action btn-primary-custom" data-bs-toggle="modal" data-bs-target="#subirFotoModal">
-                            <i class="fas fa-upload"></i> Subir Fotografía
-                        </button>
-                        <button class="btn btn-action btn-secondary" data-bs-toggle="modal" data-bs-target="#crearAlbumModal">
+                        <a href="Perfil.php">
+                            <button class="btn btn-action btn-primary-custom" data-bs-toggle="modal" data-bs-target="#subirFotoModal">
+                                <i class="fas fa-upload"></i> Completar Perfil
+                            </button>
+                        </a>
+                     
+                        <a href="CrearAlbum.php">
+                             <button class="btn btn-action btn-secondary" data-bs-toggle="modal" data-bs-target="#crearAlbumModal">
                             <i class="fas fa-folder-plus"></i> Crear Álbum
                         </button>
+                        </a>
+                       
 
                         <a href="../public/solicitudes.php">
                          <button class="btn btn-action btn-success" >
@@ -138,7 +144,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                                 <h3 class="photo-title"><?php echo $fila['titulo']; ?></h3>
                                 <div class="photo-actions">
                                     <a href="#" class="photo-action">
-                                        <i class="far fa-heart"></i>
+                                        <i class="fa-solid fa-pencil"></i>
                                     </a>
                                 </div>
                             </div>
@@ -173,7 +179,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                                             <h3 class="photo-title"><?php echo $imagenes['titulo']; ?></h3>
                                             <div class="photo-actions">
                                                 <a href="#" class="photo-action">
-                                                    <i class="far fa-heart"></i>
+                                                    <i class="fa-solid fa-pencil"></i>
                                                 </a>
                                             </div>
                                         </div>

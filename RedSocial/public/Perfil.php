@@ -3,10 +3,16 @@ session_start();
 
 include '../logica/conexion.php'; 
 
+if(!$_SESSION['idUsuario']){
+
+header("Location:login.php");
+exit();
+}
+
 $db = new Conexion(); 
 $conexion = $db->getConexion(); 
 
-$id_usuario_actual = 1; 
+$id_usuario_actual = $_SESSION['idUsuario']; 
 
 $mensaje = ""; 
 
