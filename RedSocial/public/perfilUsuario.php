@@ -81,7 +81,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <span class="stat-label">Siguiendo</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">N/A</span>
+                            <span class="stat-value"><?php echo $usuarioLikes[0]['cantidadLikes']; ?></span>
                             <span class="stat-label">Me Gusta</span>
                         </div>
                         <div class="stat-item">
