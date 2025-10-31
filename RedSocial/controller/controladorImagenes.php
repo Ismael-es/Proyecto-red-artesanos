@@ -6,22 +6,24 @@ include "../logica/claseImagenes.php";
 
 $claseImagen=new ContenidoImagen();
 
-$imagenesAlbum=$claseImagen->getCantidadImagenesAlbum(1);
+$idPerfilUsuarios=$_GET['idUsuarios'];
 
-$imagenesTotal=$claseImagen->getTotalImagenes(1);
+$imagenesAlbum=$claseImagen->getCantidadImagenesAlbum($idPerfilUsuarios);
+
+$imagenesTotal=$claseImagen->getTotalImagenes($idPerfilUsuarios);
 
 
 
 if(isset($_GET['album'])){
     $idAlbum=(int)$_GET['album'];
 
-    $albumContenido=$claseImagen->getImagenesAlbum($idAlbum,1,$estado);
+    $albumContenido=$claseImagen->getImagenesAlbum($idAlbum,$idPerfilUsuarios,$estado);
 
 }
 
 
 
-$datos=$claseImagen->getImagenesEstado(1,$estado);
+$datos=$claseImagen->getImagenesEstado($idPerfilUsuarios,$estado);
 
 
 unset($claseImagen);

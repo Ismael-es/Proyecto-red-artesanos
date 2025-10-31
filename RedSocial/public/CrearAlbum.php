@@ -3,7 +3,7 @@
 session_start();
 
 
-include "../controller/galeriaImagenes.php";
+include "../controller/GaleriaUsuario.php";
 include "../controller/solicitarSeguimiento.php";
 
 

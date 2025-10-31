@@ -1,10 +1,14 @@
 <?php
 session_start();
 
+$idUsuariosPerfiles=$_GET['idUsuarios'];
+
 require_once "../logica/conexion.php";
 include "../controller/solicitarSeguimiento.php";
 include "../controller/controladorImagenes.php";
 include "../controller/DatosUsuarios.php";
+
+
 
 if(empty($_SESSION['idUsuario'])){
 
@@ -65,15 +69,15 @@ if(empty($_SESSION['idUsuario'])){
 
                     <div class="stats-container">
                         <div class="stat-item">
-                            <span class="stat-value">N/A</span>
+                            <span class="stat-value"><?php echo $usuarioSeguidores[0]['cantidadSeguidores']; ?></span>
                             <span class="stat-label">Seguidores</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">N/A</span>
+                            <span class="stat-value"><?php echo $usuarioSeguidos[0]['cantidadSeguidos']; ?></span>
                             <span class="stat-label">Siguiendo</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value">N/A</span>
+                            <span class="stat-value"><?php echo $usuarioLikes[0]['cantidadLikes']; ?></span>
                             <span class="stat-label">Me Gusta</span>
                         </div>
                         <div class="stat-item">
@@ -160,7 +164,7 @@ if(empty($_SESSION['idUsuario'])){
                     <?php if(isset($_GET['album'])){ ?>
 
                         <div class="mb-4">
-                            <a href="perfilUsuarios.php" class="btn btn-secondary">
+                            <a href="perfilUsuarios.php?idUsuarios=<?php echo $idUsuariosPerfiles; ?>" class="btn btn-secondary">
                                 <i class="fas fa-arrow-left"></i> Volver
                             </a>
                         </div>
@@ -192,7 +196,7 @@ if(empty($_SESSION['idUsuario'])){
                     <?php foreach($imagenesAlbum as $valor){ ?>
                         
                             <div class="col-12 col-sm-6 col-md-4">
-                                <a href="perfilUsuarios.php?album=<?php echo $valor['id_album']; ?>" class="text-decoration-none text-dark">
+                                <a href="perfilUsuarios.php?idUsuarios=<?php echo $idUsuariosPerfiles; ?>&album=<?php echo $valor['id_album']; ?>" class="text-decoration-none text-dark">
                                     <div class="card border-0 shadow-sm h-100">
                                         <img src="<?php echo $datos[1]['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
                                         <div class="card-body">
