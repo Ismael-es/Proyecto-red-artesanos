@@ -10,7 +10,7 @@ if (isset($_POST['enviarRegistro'])) {
 
     $nombre =  trim($_POST['nombre']);
     $gmail = trim($_POST['gmail']);
-    $contraseña = trim(['contraseña']);
+    $contraseña = trim($_POST['contraseña']);
 
     $errores=[];
 
