@@ -31,7 +31,7 @@ class Conexion{
 
         if ($resultado === false) {
             $error_mysql = mysqli_error($this->conexion);
-            throw new Exception("Error en la consulta SQL: " . $error_mysql);
+            throw new Exception("Error en la instruccion SQL: " . $error_mysql);
         } else {
             $id = mysqli_insert_id($this->conexion);
             
@@ -48,9 +48,10 @@ class Conexion{
 }
 
     public function ejecutarConsulta($instruccion){
-        $sentencia=mysqli_query($this->conexion,$instruccion);
-
+      
         try {
+            $sentencia=mysqli_query($this->conexion,$instruccion);
+            
             if($sentencia){
                 $datos=[];
                 while($fila=mysqli_fetch_assoc($sentencia)){ //por cada fila traigo un arreglo asociativo 
@@ -58,11 +59,12 @@ class Conexion{
                 }
             return $datos;
         }else{
-            throw new Exception("Error de procesamiento", 1);
+            $error_mysql=mysqli_error($this->conexion);
+            throw new Exception("Error en la consulta SQL". $error_mysql);
             
         }
         } catch (Exception $e) {
-            echo "Error de consulta".$e->getMessage();
+            echo $e->getMessage();
              return [];
         }
        
