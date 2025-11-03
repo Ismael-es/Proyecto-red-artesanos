@@ -69,6 +69,12 @@ class ContenidoImagen{
 
     }
 
+    public function getAlbumesSeguidos($idUsuario,$estado){
+
+        $sqlAlbumImagenesUsuarioSeguido="SELECT usuario.nombre, usuario.apellido, imagen.url_imagen, FROM likes INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario INNER JOIN seguimiento ON seguimiento.id_usuario_seguido=imagen.id_usuario AND seguimiento.id_usuario_seguidor=likes.id_usuario WHERE seguimiento.estado=2 AND likes.id_usuario='$idUsuario'";
+
+    }
+
     public function getImagenesEstado($idUsuario,$estado=null){
 
         
@@ -117,15 +123,6 @@ class ContenidoImagen{
 
         
     }
-
-
-    public function __destruct(){
-        
-    }
-
-
-
-
 
 
 
@@ -217,6 +214,10 @@ class ContenidoImagen{
         } else {
             return "resources/imagenesPerfil/default.png"; // imagen por defecto
         }
+    }
+
+     public function __destruct(){
+        
     }
 }
 

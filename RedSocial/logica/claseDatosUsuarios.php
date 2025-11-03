@@ -13,7 +13,7 @@ require_once "../logica/conexion.php";
 
     public function getDatosUsuario($idUsuario){
 
-        $sql="SELECT usuario.nombre, usuario.apellido, usuario.interes,usuario.antecedentes FROM usuario WHERE usuario.id_usuario='$idUsuario'";
+        $sql="SELECT img_perfil.url_img,usuario.nombre, usuario.apellido, usuario.interes,usuario.antecedentes FROM usuario LEFT JOIN img_perfil ON usuario.img_perfil_actual=img_perfil.id_imagen_perfil WHERE usuario.id_usuario='$idUsuario'";
 
         $datosUsuario=$this->conexionDB->ejecutarConsulta($sql);
 
