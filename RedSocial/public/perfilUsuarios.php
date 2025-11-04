@@ -194,7 +194,7 @@ if (empty($_SESSION['idUsuario'])) {
                     <div class="acciones-Modal">
                         <img id="perfil-autor" src="" alt="Foto de perfil">
                         <div id="Modal-autor"><a href="" id="nombre-autor"></a></div>
-                        <button class="like-btn">
+                        <button class="like-Btn">
                             <i class="material-icons">favorite_border</i>
                         </button>
                     </div>
@@ -202,7 +202,7 @@ if (empty($_SESSION['idUsuario'])) {
                 <div class="comentarios" id="Modal-comentarios"></div>
                 <div class="add-comment">
                     <input type="text" id="nuevo-comentario" placeholder="Escribe un comentario...">
-                    <button id="btn-comentar">Enviar</button>
+                    <button id="Btn-comentar">Enviar</button>
                 </div>
             </div>
             <span class="cerrar">×</span>

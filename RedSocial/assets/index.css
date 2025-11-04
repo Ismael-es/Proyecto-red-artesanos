@@ -4,17 +4,16 @@ body {
   color: #fff;
   margin: 0;
   padding: 40px;
-
 }
 
 .home-title {
-    display: inline-block;       /* Que el div se ajuste al contenido */
-    padding: 20px 40px;          /* Espacio interno */
-    border-radius: 15px;         /* Bordes redondeados */
-    background-color: #e0b88a;   /* Color de fondo */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Sombra suave */
+    display: flex;      
+    padding: 20px 40px;       
+    border-radius: 15px;       
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
     font-family: 'Arial', sans-serif;
-    color: #333;                 /* Color del texto */
+    color: #333;                
+    justify-content: center;
 }
 
 .home-title h1 {

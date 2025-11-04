@@ -97,7 +97,7 @@ $galeria = new ContenidoImagen();
 
 
 
-        <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario)); ?>
+        <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario,8)); ?>
     </main>
 
     <!-- Modal -->
