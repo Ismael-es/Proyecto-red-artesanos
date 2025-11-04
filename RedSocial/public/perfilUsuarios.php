@@ -37,21 +37,39 @@ if (empty($_SESSION['idUsuario'])) {
 
                     <?php foreach ($datosUsuario as $info) { ?>
 
-                        <img src="<?php echo "../public/resources/imagenesPerfil/default.png"; ?>" 
-                             alt="Profile" class="profile-avatar">
-                        
-                        <h2 class="mt-3 mb-0">
-                            <?php echo $info['nombre'] . ' ' . $info['apellido']; ?>
-                        </h2>
-                        
-                        <p class="text-muted">
-                            <i class="fa fa-tag" aria-hidden="true"></i>
+                    <?php if(empty($info['url_img'])){ ?>
+
+                    <img src="<?php echo "../public/resources/imagenesPerfil/default.png"; ?>" 
+                         alt="Profile" class="profile-avatar">
+                    <?php }else{ ?>
+
+                     <img src="<?php echo $info['url_img']; ?>" 
+                         alt="Profile" class="profile-avatar">
+                    <?php } ?>
+                    
+                    <h2 class="mt-3 mb-0">
+                        <?php echo $info['nombre'];?>
+                        <?php echo $info['apellido']; ?>
+                       
+                    </h2>
+                    
+                    <p class="text-muted">
+                       <i class="fa fa-tag" aria-hidden="true"></i>
+                       <?php if(empty($info['interes'])){?>
+                            <?php echo "No ha indicado sus intereses" ?>
+                        <?php }else{ ?>
                             <?php echo $info['interes']; ?>
-                        </p>
-                        
-                        <p class="mt-3 mb-0">
+                        <?php } ?>
+                    </p>
+                    
+                    <p class="mt-3 mb-0">
+                        <?php if(empty($info['antecedentes'])){?>
+                            <?php echo "No ha indicado sus antecedentes" ?>
+                        <?php }else{ ?>
                             <?php echo $info['antecedentes']; ?>
-                        </p>
+                        <?php } ?>
+    
+                    </p>
 
                     <?php } ?>
 
