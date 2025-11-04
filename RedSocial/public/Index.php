@@ -12,9 +12,10 @@ $galeria = new ContenidoImagen();
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>RedSocialArtesanos Modular v2</title>
+    <title>Red Social Artesanos</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="../assets/galeria.css">
+    <link rel="stylesheet" href="../assets/index.css">
     <link rel="stylesheet" href="../assets/nav.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -54,31 +55,31 @@ $galeria = new ContenidoImagen();
             <nav>
                 <ul>
                     <li>
-                        <a href="">
+                        <a href="" class="">
                             <img src="resources/icon/Search.svg" alt="">
                             <span>buscar</span>
                         </a>
                     </li>
                     <li>
-                        <a href="" class="selected">
+                        <a href="Index.php" class="selected">
                             <img src="resources/icon/Home.svg" alt="">
                             <span>inicio</span>
                         </a>
                     </li>
                     <li>
-                        <a href="">
+                        <a href="" class="">
                             <img src="resources/icon/New.svg" alt="">
                             <span>crear</span>
                         </a>
                     </li>
                     <li>
-                        <a href="">
+                        <a href="" class="">
                             <img src="resources/icon/Profile.svg" alt="">
                             <span>perfil</span>
                         </a>
                     </li>
                     <li>
-                        <a href="">
+                        <a href="Explore.php" class="">
                             <img src="resources/icon/explore.svg" alt="">
                             <span>explorar</span>
                         </a>
@@ -89,30 +90,37 @@ $galeria = new ContenidoImagen();
         </div>
 
     <main>
-        <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario)); ?>
+
+        <div class="home-title">
+            <h1>Red Social Artesanos</h1>
+        </div>
+
+
+
+        <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario,8)); ?>
     </main>
 
     <!-- Modal -->
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-left">
-                <img src="" alt="Imagen ampliada" id="modal-img">
+    <div id="Modal" class="Modal">
+        <div class="Modal-content">
+            <div class="Modal-left">
+                <img src="" alt="Imagen ampliada" id="Modal-img">
             </div>
-            <div class="modal-right">
+            <div class="Modal-right">
                 <div class="autor-like">
-                    <div class="img-title" id="modal-titulo"></div>
-                    <div class="acciones-modal">
+                    <div class="img-title" id="Modal-titulo"></div>
+                    <div class="acciones-Modal">
                         <img id="perfil-autor" src="" alt="Foto de perfil">
-                        <div id="modal-autor"><a href="" id="nombre-autor"></a></div>
-                            <button class="like-btn">
+                        <div id="Modal-autor"><a href="" id="nombre-autor"></a></div>
+                            <button class="like-Btn">
                                 <i class="material-icons">favorite_border</i>
                             </button>
                     </div>
                 </div>
-                <div class="comentarios" id="modal-comentarios"></div>
+                <div class="comentarios" id="Modal-comentarios"></div>
                 <div class="add-comment">
                     <input type="text" id="nuevo-comentario" placeholder="Escribe un comentario...">
-                    <button id="btn-comentar">Enviar</button>
+                    <button id="Btn-comentar">Enviar</button>
                 </div>
             </div>
             <span class="cerrar">×</span>
