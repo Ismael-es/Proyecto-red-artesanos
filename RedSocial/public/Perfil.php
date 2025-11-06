@@ -12,7 +12,7 @@ exit();
 $db = new Conexion(); 
 $conexion = $db->getConexion(); 
  
-$id_usuario_actual = $_SESSION['idUsuario']; /* se agrego el id del usuario 2*/
+$id_usuario_actual = $_SESSION['idUsuario'];
 
 $mensaje = ""; 
 
@@ -117,6 +117,8 @@ $db->cerrar_conexion();
             </div>
 
             <button type="submit" class="btn-submit">Actualizar Perfil</button> 
+            <a href="gestionar_perfil.php" class="btn-submit">Editar foto de usuario</a>
+            
         </form>
     </div>
 
