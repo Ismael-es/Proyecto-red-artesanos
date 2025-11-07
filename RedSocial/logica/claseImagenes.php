@@ -69,9 +69,31 @@ class ContenidoImagen{
         return $albumContenido;
     }
 
-    public function getAlbumesSeguidos($idUsuario,$estado){
+   
 
-        $sqlAlbumImagenesUsuarioSeguido="SELECT usuario.nombre, usuario.apellido, imagen.url_imagen, FROM likes INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario INNER JOIN seguimiento ON seguimiento.id_usuario_seguido=imagen.id_usuario AND seguimiento.id_usuario_seguidor=likes.id_usuario WHERE seguimiento.estado=2 AND likes.id_usuario='$idUsuario'";
+    public function getAlbumUsuarioLikeado($idUsuario){
+
+        $sql="SELECT usuario.id_usuario, usuario.nombre, usuario.apellido, COUNT(imagen.id_imagen) AS cantidadImagenes 
+        FROM likes INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario
+        INNER JOIN seguimiento ON seguimiento.id_usuario_seguido=imagen.id_usuario AND seguimiento.id_usuario_seguidor=likes.id_usuario
+        WHERE likes.id_usuario='$idUsuario' GROUP BY usuario.id_usuario,usuario.nombre, usuario.apellido";
+
+        $resultado=$this->conexionDB->ejecutarConsulta($sql);
+
+        return $resultado;
+
+    }
+
+    public function getImagenesLikesUsuario($idUsuario,$idUsuarioSeguido){
+
+        $sql="SELECT  imagen.id_imagen, imagen.url_imagen, imagen.titulo, usuario.nombre, usuario.id_usuario 
+        FROM likes INNER JOIN usuario ON likes.id_usuario=usuario.id_usuario INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen 
+        WHERE likes.id_usuario='$idUsuario' AND imagen.id_usuario='$idUsuarioSeguido'";
+
+        $resultado=$this->conexionDB->ejecutarConsulta($sql);
+
+        return $resultado;
+
 
     }
 

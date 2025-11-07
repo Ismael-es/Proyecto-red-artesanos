@@ -137,19 +137,19 @@ if(isset($_POST['cerrar'])){ //cierra la session
 
         <ul class="nav nav-tabs nav-tabs-custom" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link <?php echo !isset($_GET['album']) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#photos" type="button">
+                <button class="nav-link <?php echo (!isset($_GET['album']) && !isset($_GET['albumLikes'])) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#photos" type="button">
                     <i class="fas fa-images"></i> Fotografías
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link <?php echo isset($_GET['album']) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#albums" type="button">
+                <button class="nav-link <?php echo (isset($_GET['album']) || isset($_GET['albumLikes'])) ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#albums" type="button">
                     <i class="fas fa-folder"></i> Álbumes
                 </button>
             </li>
         </ul>
 
         <div class="tab-content">
-            <div class="tab-pane fade mt-5 <?php echo !isset($_GET['album']) ? 'show active' : ''; ?>" id="photos" role="tabpanel">
+            <div class="tab-pane fade mt-5 <?php echo (!isset($_GET['album']) && !isset($_GET['albumLikes'])) ? 'show active' : ''; ?>" id="photos" role="tabpanel">
                 <div class="gallery-wrapper">
                     <div class="photo-grid">
 
@@ -173,10 +173,41 @@ if(isset($_POST['cerrar'])){ //cierra la session
 
             <?php  ?>
 
-            <div class="tab-pane fade <?php echo isset($_GET['album']) ? 'show active' : ''; ?>" id="albums" role="tabpanel">
+            <div class="tab-pane fade <?php echo (isset($_GET['album']) || isset($_GET['albumLikes'])) ? 'show active' : ''; ?>" id="albums" role="tabpanel">
                 <div class="row g-4 mt-3 ">
+
+
+                <?php if(isset($_GET['albumLikes'])){ ?>
+
+                        <div class="mb-4">
+                            <a href="perfilUsuario.php" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </a>
+                        </div>
+
+                        <div class="tab-pane fade show active" id="photos" role="tabpanel">
+                            <div class="gallery-wrapper">
+                                <div class="photo-grid">
+
+                                    <?php foreach($AlbumImagenesLikesUsuario as $imagenes){ ?>
+                                    <div class="photo-item large">
+                                        <img src="<?php echo $imagenes['url_imagen']; ?>" alt="<?php echo $imagenes['titulo']; ?>">
+                                        <div class="photo-overlay">
+                                            <h3 class="photo-title"><?php echo $imagenes['titulo']; ?></h3>
+                                            <div class="photo-actions">
+                                                <a href="#" class="photo-action">
+                                                    <i class="fa-solid fa-pencil"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <?php } ?>
+
+                                </div>
+                            </div>
+                        </div>
                     
-                    <?php if(isset($_GET['album'])){ ?>
+                    <?php }elseif(isset($_GET['album'])){ ?>
 
                         <div class="mb-4">
                             <a href="perfilUsuario.php" class="btn btn-secondary">
@@ -222,6 +253,25 @@ if(isset($_POST['cerrar'])){ //cierra la session
                                 </a>
                             </div>
                         
+                    <?php } ?>
+                    <?php if(!empty($albumUsuarioLikeado)){ ?>
+
+                    <?php foreach ($albumUsuarioLikeado as $valor) { ?>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                                <a href="perfilUsuario.php?albumLikes=<?php echo $valor['id_usuario']; ?>" class="text-decoration-none text-dark">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <img src="<?php echo $datos[1]['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><?php echo "".$valor['nombre']." ".$valor['apellido']; ?></h5>
+                                            <p class="text-muted mb-0"><i class="fas fa-images"></i> <?php echo $valor['cantidadImagenes'] ?></p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                    <?php  } ?>
+
                     <?php } ?>
 
                     <?php } ?>
