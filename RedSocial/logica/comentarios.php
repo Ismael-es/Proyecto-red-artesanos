@@ -13,7 +13,7 @@ class Comentario {
 
     // Obtener comentarios de una imagen
     public function obtenerComentarios($id_img) {
-        $id_img = intval($id_img);
+        $id_img = $id_img;
         $sql = "SELECT c.texto, u.nombre 
                 FROM comentario c 
                 JOIN usuario u ON c.id_usuario = u.id_usuario
@@ -48,7 +48,12 @@ class Comentario {
         // Traer nombre del usuario
         $sqlUser = "SELECT nombre FROM usuario WHERE id_usuario = $id_usuario";
         $resUser = $this->bd->ejecutarConsulta($sqlUser);
-        $nombre = $resUser[0]['nombre'] ?? 'Yo';
+        if (isset($resUser[0]['nombre'])) {
+            $nombre = $resUser[0]['nombre'];
+        } else {
+            $nombre = 'Yo';
+        }
+
 
         return ['success' => true, 'nombre' => $nombre, 'texto' => $texto];
     }
@@ -62,12 +67,13 @@ class Comentario {
 $comentarioObj = new Comentario();
 
 try {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $id_img = $_POST['id_imagen'] ?? 0;
-        $texto = $_POST['texto'] ?? '';
+        if (isset($_POST['id_imagen'], $_POST['texto'])) {
+        $id_img = $_POST['id_imagen'];
+        $texto = $_POST['texto'];
         echo json_encode($comentarioObj->agregarComentario($id_img, $id_usuario, $texto));
         exit;
     }
+
 
     if (isset($_GET['id_imagen'])) {
         $id_img = $_GET['id_imagen'];
