@@ -9,13 +9,13 @@
 
     $idUsuarioSolicitaSeguir=$_SESSION['idUsuario'];
     
-   
+   $idUsuarioParaSeguir=$_GET['idUsuarios'];
     
     $sqlVerSeguimento="SELECT seguimiento.estado,seguimiento.id_usuario_seguido, seguimiento.id_usuario_seguidor FROM seguimiento  WHERE id_usuario_seguidor='$idUsuarioSolicitaSeguir'";
 
     $verSeguidor=$conexionDB->ejecutarConsulta($sqlVerSeguimento);
 
-    $sql="SELECT id_usuario FROM usuario WHERE id_usuario=1"; /*  */
+    $sql="SELECT id_usuario FROM usuario WHERE id_usuario='$idUsuarioParaSeguir'"; /*  */
 
 
     $datos=$conexionDB->ejecutarConsulta($sql);

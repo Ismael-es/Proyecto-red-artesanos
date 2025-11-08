@@ -92,6 +92,8 @@ if (empty($_SESSION['idUsuario'])) {
                         </div>
                     </div>
 
+                    <?php print_r($estado); ?>
+
                     <form method="post">
                         <?php if ($seguidor == false) { ?>
                             <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
