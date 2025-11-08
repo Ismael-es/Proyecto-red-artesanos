@@ -152,7 +152,7 @@ if (empty($_SESSION['idUsuario'])) {
                         <div>
                             <?php
                                 $galeria->mostrarGaleria(
-                                    $galeria->getImagenesAlbum($_GET['album'], $idUsuariosPerfiles, 'aceptado')
+                                    $galeria->getImagenesAlbum($_GET['album'], $idUsuariosPerfiles, $estado)
                                 );
                             ?>
                         </div>
