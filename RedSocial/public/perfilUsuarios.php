@@ -92,7 +92,6 @@ if (empty($_SESSION['idUsuario'])) {
                         </div>
                     </div>
 
-                    <?php print_r($estado); ?>
 
                     <form method="post">
                         <?php if ($seguidor == false) { ?>
