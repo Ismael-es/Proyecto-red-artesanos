@@ -15,7 +15,12 @@ BtnLikeModal.addEventListener("click", () => {
     const icon = BtnLikeModal.querySelector("i");
     if (!idImagen) return;
 
-    icon.textContent = icon.textContent === "favorite_border" ? "favorite" : "favorite_border";
+    if (icon.textContent === "favorite_border") {
+        icon.textContent = "favorite";
+    } else {
+        icon.textContent = "favorite_border";
+    }
+
 
     fetch("../logica/like.php", {
         method: "POST",
@@ -43,7 +48,12 @@ document.body.addEventListener("click", e => {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                icon.textContent = data.action === "liked" ? "favorite" : "favorite_border";
+               if (data.action === "liked") {
+                    icon.textContent = "favorite";
+                } else {
+                    icon.textContent = "favorite_border";
+                }
+
             } else {
                 console.error("Error en like.php:", data.error);
             }
@@ -56,7 +66,7 @@ document.body.addEventListener("click", e => {
     const card = e.target.closest(".img-card");
     if (card) {
         const img = card.querySelector("img");
-        const titulo = card.querySelector(".img-title")?.textContent || "";
+        const titulo = card.querySelector(".img-title")?.textContent || "Sin Titulo";
         const autorNombre = img.dataset.autorNombre;
         const autorId = img.dataset.autorId;
         const idImagen = card.querySelector(".Btn.like")?.dataset.id;
@@ -99,16 +109,24 @@ Modal.addEventListener("click", e => {
     if (e.target === Modal) cerrarBtn.click();
 });
 
+
 // Botón de comentar en el modal
 BtnComentar.addEventListener("click", () => {
     const texto = nuevoComentarioInput.value.trim();
     const idImagen = BtnComentar.dataset.idImagen;
+
+    // Validación básica
     if (!texto || !idImagen) return;
 
+    // Crear el FormData y agregar los valores
+    const data = new FormData();
+    data.append("id_imagen", idImagen);
+    data.append("texto", texto);
+
+    // Enviar comentario al servidor
     fetch("../logica/comentarios.php", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: `id_imagen=${idImagen}&texto=${encodeURIComponent(texto)}`
+        body: data
     })
     .then(res => res.json())
     .then(data => {
@@ -116,11 +134,14 @@ BtnComentar.addEventListener("click", () => {
             const div = document.createElement("div");
             div.className = "comentario";
             div.textContent = `${data.nombre}: ${data.texto}`;
+            
             ModalComentarios.appendChild(div);
+
             nuevoComentarioInput.value = "";
         } else {
             console.error("Error al enviar comentario:", data.error);
         }
     })
-    .catch(err => console.error(err));
+    .catch(err => console.error("Error en la solicitud:", err));
 });
+

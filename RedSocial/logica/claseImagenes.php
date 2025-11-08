@@ -134,26 +134,32 @@ class ContenidoImagen{
 
     function obtenerImagenes($id_usuario, $cant = null) {
         if ($cant) {
-            $sql = "SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad
+            $sql = "SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad, COUNT(likes.id_like) AS cantidad_likes
                     FROM imagen
                     JOIN usuario ON imagen.id_usuario = usuario.id_usuario
                     LEFT JOIN seguimiento 
                         ON seguimiento.id_usuario_seguido = usuario.id_usuario
                         AND seguimiento.id_usuario_seguidor = $id_usuario
-                    WHERE imagen.privacidad = 1 
-                    OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor IS NOT NULL)
-                    ORDER BY imagen.fecha DESC
+                    LEFT JOIN likes ON likes.id_imagen = imagen.id_imagen
+                    WHERE (imagen.privacidad = 1 
+                    OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor IS NOT NULL))
+                    AND imagen.id_usuario != $id_usuario
+                    GROUP BY imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad
+                    ORDER BY cantidad_likes DESC
                     LIMIT $cant";
         } else {
-            $sql = "SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad
+            $sql = "SELECT imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad, COUNT(likes.id_like) AS cantidad_likes
                     FROM imagen
                     JOIN usuario ON imagen.id_usuario = usuario.id_usuario
                     LEFT JOIN seguimiento 
                         ON seguimiento.id_usuario_seguido = usuario.id_usuario
                         AND seguimiento.id_usuario_seguidor = $id_usuario
-                    WHERE imagen.privacidad = 1
-                    OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor = $id_usuario)
-                    ORDER BY imagen.fecha DESC";
+                    LEFT JOIN likes ON likes.id_imagen = imagen.id_imagen
+                    WHERE (imagen.privacidad = 1 
+                    OR (imagen.privacidad = 2 AND seguimiento.id_usuario_seguidor IS NOT NULL))
+                    AND imagen.id_usuario != $id_usuario
+                    GROUP BY imagen.id_imagen, imagen.url_imagen, usuario.id_usuario, usuario.nombre, imagen.titulo, imagen.privacidad
+                    ORDER BY cantidad_likes DESC";
         }
 
         $imagenes = $this->conexionDB->ejecutarConsulta($sql);
@@ -176,7 +182,12 @@ class ContenidoImagen{
             $resultado = $this->conexionDB->ejecutarConsulta($sql_like);
 
             $yaDioLike = count($resultado) > 0;
-            $icono = $yaDioLike ? "favorite" : "favorite_border";
+            if ($yaDioLike) {
+                $icono = "favorite";
+            } else {
+                $icono = "favorite_border";
+            }
+
 
             $cols[$colIndex] .= "
                 <div class='img-card'>
