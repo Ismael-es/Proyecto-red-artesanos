@@ -58,7 +58,7 @@ if ($resultado && count($resultado) > 0) {
         $selected_publico = ($foto['privacidad'] == 1) ? 'selected' : '';
         $selected_privado = ($foto['privacidad'] == 2) ? 'selected' : '';
 
-        // Se usa la clase 'card' de Bootstrap, que se adaptará al fondo oscuro del profile-card
+    
         $html_fotos .= '
         <div class="col-md-4 mb-3">
             <div class="card p-3">
