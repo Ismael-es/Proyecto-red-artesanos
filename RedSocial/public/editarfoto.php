@@ -58,11 +58,12 @@ if ($resultado && count($resultado) > 0) {
         $selected_publico = ($foto['privacidad'] == 1) ? 'selected' : '';
         $selected_privado = ($foto['privacidad'] == 2) ? 'selected' : '';
 
+        // Se usa la clase 'card' de Bootstrap, que se adaptará al fondo oscuro del profile-card
         $html_fotos .= '
-        <div class="col-md-4">
-            <div class="card foto-card p-3">
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
                 
-                <img src="' . $url_imagen_completa . '" class="foto-preview mb-2">
+                <img src="' . $url_imagen_completa . '" class="mb-2" style="width: 100%; height: 150px; object-fit: cover; border-radius: .25rem;">
                 
                 <div class="mb-2">
                     <label class="form-label form-label-sm">Título:</label>
@@ -82,50 +83,46 @@ if ($resultado && count($resultado) > 0) {
         </div>';
     }
 } else {
-    $html_fotos = "<p class='text-white text-center'>No se encontraron fotos para editar.</p>";
+    $html_fotos = "<p class='text-center'>No se encontraron fotos para editar.</p>";
 }
 
 $conexion->cerrar_conexion();
 ?>
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Títulos de Fotos</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { background-color: #212529; }
-        .foto-card { 
-            background-color: #343a40; 
-            border-color: #495057; 
-            margin-bottom: 1rem;
-        }
-        .foto-preview {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: .25rem;
-        }
-    </style>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/estilosUsuarios.css">
+
 </head>
-<body class="py-5">
-    <div class="container">
-        <h1 class="h3 mb-4 text-center text-white">Editar Fotos del Álbum</h1>
+<body>
+    <div class="container-fluid px-4 profile-section py-5">
+        <div class="profile-card p-4">
+            <h1 class="h3 mb-4 text-center">Editar Fotos del Álbum</h1>
 
-        <form action="editarfoto.php" method="POST">
-            <input type="hidden" name="accion" value="guardar_cambios">
-            
-            <div class="row">
-                <?php
-                print $html_fotos;
-                ?>
-            </div>
+            <form action="editarfoto.php" method="POST">
+                <input type="hidden" name="accion" value="guardar_cambios">
+                
+                <div class="row">
+                    <?php
+                    print $html_fotos;
+                    ?>
+                </div>
 
-            <div class="text-center mt-3">
-                <button type="submit" class="btn btn-primary btn-lg">Guardar Todos los Cambios</button>
-            </div>
-        </form>
+                <div class="text-center mt-3 d-grid">
+                    <button type="submit" class="btn btn-action btn-primary-custom">
+                        <i class="fas fa-save"></i> Guardar Todos los Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

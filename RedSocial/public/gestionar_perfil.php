@@ -10,8 +10,8 @@ if(empty($_SESSION['idUsuario'])){
 $conexion = new Conexion();
 $id_usuario = $_SESSION['idUsuario'];
 
-$directorio_servidor = "resources/imagenesPerfil/";
-$directorio_base_datos = "resources/imagenesPerfil/"; 
+$directorio_servidor = "../public/resources/imagenesPerfil/";
+$directorio_base_datos = "../public/resources/imagenesPerfil/"; 
 
 $html_fotos_almacenadas = "";
 
@@ -36,10 +36,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (move_uploaded_file($archivo_nombre_temporal, $destino_servidor)) {
                 $fecha_actual = date("Y-m-d H:i:s"); 
                 
-                $sql = "INSERT INTO img_perfil (url_img, fecha, id_usuario) 
-                        VALUES ('{$destino_base_datos}', '{$fecha_actual}', {$id_usuario})";
+                $sql_insert = "INSERT INTO img_perfil (url_img, fecha, id_usuario) 
+                                VALUES ('{$destino_base_datos}', '{$fecha_actual}', {$id_usuario})";
                 
-                $conexion->ejecutarInstruccion($sql);
+                $id_nueva_imagen = $conexion->ejecutarInstruccion($sql_insert);
+                
+                if (is_numeric($id_nueva_imagen) && $id_nueva_imagen > 0) {
+                    
+                    $sql_update = "UPDATE usuario 
+                                    SET img_perfil_actual = {$id_nueva_imagen} 
+                                    WHERE id_usuario = {$id_usuario}";
+                    
+                    $conexion->ejecutarInstruccion($sql_update);
+                }
             }
         }
     }
@@ -60,8 +69,8 @@ if ($lista_fotos && count($lista_fotos) > 0) {
     foreach ($lista_fotos as $foto) {
         $url_para_html = htmlspecialchars($foto['url_img']);
         
-        $html_fotos_almacenadas .= '<div class="col-md-3 mb-3">';
-        $html_fotos_almacenadas .= '<img src="' . $url_para_html . '" class="img-fluid">';
+        $html_fotos_almacenadas .= '<div class="col-md-3 col-6 mb-3">';
+        $html_fotos_almacenadas .= '<img src="' . $url_para_html . '" class="img-fluid" style="border-radius: 0.25rem;">';
         $html_fotos_almacenadas .= '</div>';
     }
 } else {
@@ -76,35 +85,44 @@ $conexion->cerrar_conexion();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestionar Foto de Perfil</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/estilosUsuarios.css">
 </head>
-<body class="py-5 bg-dark text-white">
-    <div class="container"> 
-        <h1 class="h3 mb-4 text-center">Gestionar Fotos de Perfil</h1>
-        
-         <div class="mb-3">
-            <a href="perfilUsuario.php" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Volver al Perfil
-            </a>
-        </div>
+<body>
 
-        <div class="p-4 mb-4" style="background-color: #343a40;">
+    <div class="container-fluid px-4 profile-section py-5">
+        <div class="profile-card p-4">
+            <h1 class="h3 mb-4 text-center">Gestionar Fotos de Perfil</h1>
+            
+            <div class="mb-3">
+                <a href="perfilUsuario.php" class="btn btn-action btn-info  btn-primary-custom">
+                    <i class="fas fa-arrow-left"></i> Volver al Perfil
+                </a>
+            </div>
+
             <h2 class="h5">Subir Nueva Foto</h2>
             <form method="POST" action="gestionar_perfil.php" enctype="multipart/form-data">
                 <input type="hidden" name="accion" value="subir">
                 <div class="mb-3">
                     <input type="file" name="nueva_foto" class="form-control" accept="image/*" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Subir Foto</button>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-action btn-primary-custom">
+                        <i class="fas fa-upload"></i> Subir Foto
+                    </button>
+                </div>
             </form>
-        </div>
 
-        <h2 class="h4 mb-3">Historial de Fotos</h2>
-        <div class="row">
-            <?php print $html_fotos_almacenadas; ?>
-        </div>
+            <hr class="my-4">
 
+            <h2 class="h4 mb-3">Historial de Fotos</h2>
+            <div class="row">
+                <?php print $html_fotos_almacenadas; ?>
+            </div>
+
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

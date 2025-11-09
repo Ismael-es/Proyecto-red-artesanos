@@ -19,55 +19,55 @@ if(!is_dir($directorio_fisico)){
 
 if($_SERVER["REQUEST_METHOD"]==="POST"){
     
-    $id = $_SESSION['idUsuario'];
-    $tituloAlbum = trim($_POST['albumTitle']);
-    $opcionTitulo = $_POST['opcionTitulo'];
+    $id_usuario = $_SESSION['idUsuario'];
+    $titulo_album = trim($_POST['albumTitle']);
+    $opcion_titulo = $_POST['opcionTitulo'];
     
-    $sql_album = "INSERT INTO album(titulo, id_usuario) VALUES ('{$tituloAlbum}', '{$id}')";
-    $albumID = $conexion->ejecutarInstruccion($sql_album);
+    $sql_album = "INSERT INTO album(titulo, id_usuario) VALUES ('{$titulo_album}', '{$id_usuario}')";
+    $album_id = $conexion->ejecutarInstruccion($sql_album);
 
-    if ($albumID) { 
+    if ($album_id) { 
         $files = $_FILES['albumImages'];
-        $fileContador = count($files['name']);
+        $file_contador = count($files['name']);
         
         $ids_fotos_nuevas = array(); 
 
-        for($i = 0; $i < $fileContador; $i++){
-            $fileNombre = $files['name'][$i];
-            $fileTempNombre = $files['tmp_name'][$i];
-            $fileExtension = strtolower(pathinfo($fileNombre, PATHINFO_EXTENSION));
-            $nuevoFileName = uniqid('img-', true) . '.' . $fileExtension;
+        for($i = 0; $i < $file_contador; $i++){
+            $file_nombre = $files['name'][$i];
+            $file_temp_nombre = $files['tmp_name'][$i];
+            $file_extension = strtolower(pathinfo($file_nombre, PATHINFO_EXTENSION));
+            $nuevo_file_name = uniqid('img-', true) . '.' . $file_extension;
             
-            $destination_fisico = $directorio_fisico . $nuevoFileName;
-            $destination_url = $directorio_url . $nuevoFileName;
+            $destination_fisico = $directorio_fisico . $nuevo_file_name;
+            $destination_url = $directorio_url . $nuevo_file_name;
 
             $visibilidad = (int)$_POST["visibilidad"];
             
             $titulo = "";
-            if ($opcionTitulo == "album") {
-                $titulo = $tituloAlbum;
-            } elseif ($opcionTitulo == "numerar") {
+            if ($opcion_titulo == "album") {
+                $titulo = $titulo_album;
+            } elseif ($opcion_titulo == "numerar") {
                 $titulo = ($i + 1);
             } else {
                 $titulo = "Foto " . ($i + 1); 
             }
             
-            if (move_uploaded_file($fileTempNombre, $destination_fisico)) {
+            if (move_uploaded_file($file_temp_nombre, $destination_fisico)) {
                 
                 $sql_imagen = "INSERT INTO imagen(id_album, url_imagen, privacidad, id_usuario, titulo) 
-                             VALUES ({$albumID}, '{$destination_url}', {$visibilidad}, {$id}, '{$titulo}')";
+                             VALUES ({$album_id}, '{$destination_url}', {$visibilidad}, {$id_usuario}, '{$titulo}')";
                 
-                $fotoID = $conexion->ejecutarInstruccion($sql_imagen); 
+                $foto_id = $conexion->ejecutarInstruccion($sql_imagen); 
                 
-                if($fotoID){
-                    $ids_fotos_nuevas[] = $fotoID;
+                if($foto_id){
+                    $ids_fotos_nuevas[] = $foto_id;
                 }
             }
         }
         
         $conexion->cerrar_conexion();
 
-        if ($opcionTitulo == "editar" && count($ids_fotos_nuevas) > 0) {
+        if ($opcion_titulo == "editar" && count($ids_fotos_nuevas) > 0) {
             $ids_url = implode(",", $ids_fotos_nuevas);
             header("Location: ../public/editarfoto.php?fotos_ids=" . $ids_url);
             exit();
