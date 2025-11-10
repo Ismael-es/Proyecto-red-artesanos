@@ -75,12 +75,14 @@ if(empty($_SESSION['idUsuario'])){
                         <div class="action-buttons">
                             <form method="POST" class="d-inline">
                                 <input type="hidden" name="id_seguimiento" value="<?php echo $valores['id_usuario_seguidor'] ?>">
+                                <input type="hidden" name="id_delSeguimiento" value="<?php echo $valores['id_seguimiento'] ?>">
                                 <button type="submit" name="accion" value="aceptar" class="btn btn-aceptar">
                                     <i class="fas fa-check me-1"></i> Aceptar
                                 </button>
                             </form>
                             <form method="POST" class="d-inline">
                                 <input type="hidden" name="id_seguimiento" value="<?php echo $valores['id_usuario_seguidor'] ?>">
+                                <input type="hidden" name="id_delSeguimiento" value="<?php echo $valores['id_seguimiento'] ?>">
                                 <button type="submit" name="accion" value="rechazar" class="btn btn-rechazar">
                                     <i class="fas fa-times me-1"></i> Rechazar
                                 </button>

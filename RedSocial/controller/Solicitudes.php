@@ -4,7 +4,7 @@
 
  $idUsuario=$_SESSION['idUsuario'];
 
- $sql="SELECT usuario.nombre, usuario.apellido, seguimiento.estado,seguimiento.id_usuario_seguido,seguimiento.id_usuario_seguidor FROM seguimiento INNER JOIN usuario ON seguimiento.id_usuario_seguidor=usuario.id_usuario WHERE seguimiento.id_usuario_seguido='$idUsuario' AND seguimiento.estado=1";
+ $sql="SELECT usuario.nombre, usuario.apellido, seguimiento.estado,seguimiento.id_usuario_seguido,seguimiento.id_usuario_seguidor,seguimiento.id_seguimiento FROM seguimiento INNER JOIN usuario ON seguimiento.id_usuario_seguidor=usuario.id_usuario WHERE seguimiento.id_usuario_seguido='$idUsuario' AND seguimiento.estado=1";
 
  $solicitudes=$conexionDB->ejecutarConsulta($sql);
 
@@ -13,6 +13,7 @@
 
     $solicitud=$_POST['accion'];
     $idSeguidor=$_POST['id_seguimiento'];
+    $idSeguimiento=$_POST['id_delSeguimiento'];
 
     switch ($solicitud){
         case "aceptar":
@@ -24,7 +25,7 @@
             break;
         case "rechazar":
 
-            $sql="DELETE FROM seguimiento WHERE id_usuario_seguidor='$idSeguidor' AND id_usuario_seguido='$idUsuario'";
+            $sql="DELETE FROM seguimiento WHERE id_usuario_seguidor='$idSeguidor' AND id_usuario_seguido='$idUsuario' AND id_seguimiento='$idSeguimiento'";
             $conexionDB->ejecutarInstruccion($sql);
              header("Location: ../public/solicitudes.php");
 
