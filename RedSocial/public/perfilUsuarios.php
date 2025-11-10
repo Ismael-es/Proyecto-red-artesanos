@@ -9,6 +9,7 @@ include "../controller/controladorImagenes.php";
 include "../controller/DatosUsuarios.php";
 $galeria = new ContenidoImagen();
 
+
 if(empty($_GET['idUsuarios'])){
     header("Location:index.php");
 }else{
@@ -35,9 +36,65 @@ if (empty($_SESSION['idUsuario'])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/galeria.css">
     <link rel="stylesheet" href="../assets/estilosUsuarios.css">
+    <link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
+            <header>
+            <div class="left">
+                <div class="menu-container">
+                    <div class="menu" id="menu">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                <div class="brand">
+                    <img src="resources/icon/logo pagina.png" alt="logo" class="logo">
+                    <span class="name"></span>
+                </div>
+            </div>
+            <div class="right">
+                <a href="solicitudes.php" class="icon-header">
+                    <img src="resources/icon/noti.svg">
+                </a>
+                <img src="<?php echo $galeria->obtenerFotoPerfil($id_usuario); ?>" alt="Foto de perfil" class="user">
 
+
+            </div>
+        </header>
+        <div class="sidebar" id="sidebar">
+            <nav>
+                <ul class="opciones">
+                    <li>
+                        <a href="Index.php" class="">
+                            <img src="resources/icon/Home.svg" alt="">
+                            <span>inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="CrearAlbum.php" class="">
+                            <img src="resources/icon/New.svg" alt="">
+                            <span>crear</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="perfilUsuario.php" class="">
+                            <img src="resources/icon/Profile.svg" alt="">
+                            <span>perfil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Explore.php" class="">
+                            <img src="resources/icon/explore.svg" alt="">
+                            <span>explorar</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </nav>
+        </div>
+
+<main>
     <div class="container-fluid px-4 profile-section">
         <div class="profile-card">
             <div class="row">
@@ -170,7 +227,7 @@ if (empty($_SESSION['idUsuario'])) {
                         <?php foreach ($imagenesAlbum as $valor) { 
                             $portada = isset($valor['url_portada'])
                                 ? $valor['url_portada']
-                                : (isset($datos[0]['url_imagen']) ? $datos[0]['url_imagen'] : 'resources/imagenesPerfil/default.png');
+                                : (isset($valor['url_imagen']) ? $valor['url_imagen'] : 'resources/imagenesPerfil/default.png');
                         ?>
                             <div class="col-12 col-sm-6 col-md-4">
                                 <a href="perfilUsuarios.php?idUsuarios=<?php echo $idUsuariosPerfiles; ?>&album=<?php echo $valor['id_album']; ?>" 
@@ -217,8 +274,12 @@ if (empty($_SESSION['idUsuario'])) {
             <span class="cerrar">×</span>
         </div>
     </div>
-
+</main>
+        <footer>
+        <p>&copy; <?php echo date("Y"); ?> Red Social Artesanos </p>
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/main.js"></script>
+    <script src="../assets/nav.js"></script>
 </body>
 </html>

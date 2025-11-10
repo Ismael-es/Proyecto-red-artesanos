@@ -43,7 +43,9 @@ left:0;
 
 
 
-
+.opciones{
+    padding-left: 0;
+}
 /*menu*/
 .menu {
     position: relative;
@@ -113,7 +115,7 @@ left:0;
 
 }
 .brand .logo{
-    width: 2.5rem;
+    width: 4rem;
     margin-left: 50%;
 }
 .brand .name{
@@ -191,6 +193,15 @@ left:0;
 }
 .sidebar img{
     width: 1.6rem;
+}
+/*footer*/
+footer {
+text-align: center;
+padding: 10px;
+background-color: var(--bacground-color);
+color: #333;
+font-size: 14px;
+margin-top: 20px;
 }
 /*responsive*/
 @media (max-width:500px){

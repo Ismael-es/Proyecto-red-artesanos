@@ -34,7 +34,8 @@ include "../controller/register_login.php";
     <div class="container-form register">
         <div class="information">
             <div class="info-childs">
-                <h2>Bienvenido</h2>
+                <h2>Bienvenido a nuestra comunidad</h2>
+                <h5>Red Social para Artesanos</h5>
                 <p>Para unirte a nuestra comunidad por favor Inicia Sesión con tus datos</p>
                 <input type="button" value="Iniciar Sesión" id="sign-in">
             </div>
@@ -133,6 +134,7 @@ include "../controller/register_login.php";
         <div class="information">
             <div class="info-childs">
                 <h2>¡¡Bienvenido nuevamente!!</h2>
+                <h5>Red Social para Artesanos</h5>
                 <p>Para unirte a nuestra comunidad por favor Inicia Sesión con tus datos</p>
                 <input type="button" value="Registrarse" id="sign-up">
             </div>

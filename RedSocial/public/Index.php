@@ -47,13 +47,7 @@ $galeria = new ContenidoImagen();
         </header>
         <div class="sidebar" id="sidebar">
             <nav>
-                <ul>
-                    <li>
-                        <a href="" class="">
-                            <img src="resources/icon/Search.svg" alt="">
-                            <span>buscar</span>
-                        </a>
-                    </li>
+                <ul class="opciones">
                     <li>
                         <a href="Index.php" class="selected">
                             <img src="resources/icon/Home.svg" alt="">
@@ -93,6 +87,7 @@ $galeria = new ContenidoImagen();
 
         <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario,8)); ?>
     </main>
+    
 
     <!-- Modal -->
     <div id="Modal" class="Modal">
@@ -120,7 +115,9 @@ $galeria = new ContenidoImagen();
             <span class="cerrar">×</span>
         </div>
     </div>
-
+    <footer>
+        <p>&copy; <?php echo date("Y"); ?> Red Social Artesanos </p>
+    </footer>
 <script src="../assets/nav.js"></script>
 <script src="../assets/main.js"></script>
 </body>

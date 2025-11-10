@@ -4,14 +4,14 @@ session_start();
 require_once "../logica/conexion.php";
 include "../controller/GaleriaUsuario.php";
 include "../controller/DatosPerfil.php";
-
 if(empty($_SESSION['idUsuario'])){
 
       header("Location: ../public/login.php");
     exit();
 
 }
-
+$id_usuario = $_SESSION['idUsuario'];
+$galeria = new ContenidoImagen();
 if(isset($_POST['cerrar'])){ //cierra la session
     include "../logica/cerrar_session.php";
 }
@@ -29,10 +29,64 @@ if(isset($_POST['cerrar'])){ //cierra la session
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/estilosUsuarios.css">
+    <link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
-    
+            <header>
+            <div class="left">
+                <div class="menu-container">
+                    <div class="menu" id="menu">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                <div class="brand">
+                    <img src="resources/icon/logo pagina.png" alt="logo" class="logo">
+                    <span class="name"></span>
+                </div>
+            </div>
+            <div class="right">
+                <a href="solicitudes.php" class="icon-header">
+                    <img src="resources/icon/noti.svg">
+                </a>
+                <img src="<?php echo $galeria->obtenerFotoPerfil($id_usuario); ?>" alt="Foto de perfil" class="user">
 
+
+            </div>
+        </header>
+        <div class="sidebar" id="sidebar">
+            <nav>
+                <ul class="opciones">
+                    <li>
+                        <a href="Index.php" class="">
+                            <img src="resources/icon/Home.svg" alt="">
+                            <span>inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="CrearAlbum.php" class="">
+                            <img src="resources/icon/New.svg" alt="">
+                            <span>crear</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="perfilUsuario.php" class="selected">
+                            <img src="resources/icon/Profile.svg" alt="">
+                            <span>perfil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Explore.php" class="">
+                            <img src="resources/icon/explore.svg" alt="">
+                            <span>explorar</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </nav>
+        </div>
+<main>
     <div class="container-fluid px-4 profile-section">
         <div class="profile-card">
             <div class="row">
@@ -229,7 +283,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <div class="col-12 col-sm-6 col-md-4">
                                 <a href="perfilUsuario.php?album=<?php echo $valor['id_album']; ?>" class="text-decoration-none text-dark">
                                     <div class="card border-0 shadow-sm h-100">
-                                        <img src="<?php echo $datos[1]['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
+                                        <img src="<?php echo $valor['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
                                         <div class="card-body">
                                             <h5 class="card-title"><?php echo $valor['titulo'] ?></h5>
                                             <p class="text-muted mb-0"><i class="fas fa-images"></i> <?php echo $valor['cantidadImagenes'] ?></p>
@@ -246,7 +300,7 @@ if(isset($_POST['cerrar'])){ //cierra la session
                         <div class="col-12 col-sm-6 col-md-4">
                                 <a href="perfilUsuario.php?albumLikes=<?php echo $valor['id_usuario']; ?>" class="text-decoration-none text-dark">
                                     <div class="card border-0 shadow-sm h-100">
-                                        <img src="<?php echo $datos[1]['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
+                                        <img src="<?php echo $valor['url_imagen']; ?>" style="height: 200px; object-fit: cover;" class="card-img-top" alt="Album">
                                         <div class="card-body">
                                             <h5 class="card-title"><?php echo "".$valor['nombre']." ".$valor['apellido']; ?></h5>
                                             <p class="text-muted mb-0"><i class="fas fa-images"></i> <?php echo $valor['cantidadImagenes'] ?></p>
@@ -265,7 +319,12 @@ if(isset($_POST['cerrar'])){ //cierra la session
             </div>
         </div>
     </div>
-
+</main>
+    <footer>
+        <p>&copy; <?php echo date("Y"); ?> Red Social Artesanos </p>
+    </footer>
+    <script src="../assets/nav.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
 </body>
 </html>

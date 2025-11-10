@@ -45,13 +45,7 @@ $galeria = new ContenidoImagen();
                 </div>
             </div>
             <div class="right">
-                <a href=""  class="icon-header">
-                    <img src="resources/icon/chat.svg">
-                </a>
-                <a href="" class="icon-header">
-                    <img src="resources/icon/preg.svg">
-                </a>
-                <a href="" class="icon-header">
+                <a href="solicitudes.php" class="icon-header">
                     <img src="resources/icon/noti.svg">
                 </a>
                 <img src="<?php echo $galeria->obtenerFotoPerfil($id_usuario); ?>" alt="Foto de perfil" class="user">
@@ -61,13 +55,7 @@ $galeria = new ContenidoImagen();
         </header>
         <div class="sidebar" id="sidebar">
             <nav>
-                <ul>
-                    <li>
-                        <a href="" class="">
-                            <img src="resources/icon/Search.svg" alt="">
-                            <span>buscar</span>
-                        </a>
-                    </li>
+                <ul class="opciones">
                     <li>
                         <a href="Index.php" class="">
                             <img src="resources/icon/Home.svg" alt="">
@@ -75,13 +63,13 @@ $galeria = new ContenidoImagen();
                         </a>
                     </li>
                     <li>
-                        <a href="" class="">
+                        <a href="CrearAlbum.php" class="">
                             <img src="resources/icon/New.svg" alt="">
                             <span>crear</span>
                         </a>
                     </li>
                     <li>
-                        <a href="" class="">
+                        <a href="perfilUsuario.php" class="">
                             <img src="resources/icon/Profile.svg" alt="">
                             <span>perfil</span>
                         </a>
@@ -96,6 +84,7 @@ $galeria = new ContenidoImagen();
                 </ul>
             </nav>
         </div>
+
         <main>
             <?php $galeria->mostrarGaleria($galeria->obtenerImagenes($id_usuario)); ?>
         </main>
@@ -126,7 +115,9 @@ $galeria = new ContenidoImagen();
             <span class="cerrar">×</span>
         </div>
     </div>
-
+    <footer>
+        <p>&copy; <?php echo date("Y"); ?> Red Social Artesanos </p>
+    </footer>
         <script src="../assets/nav.js"></script>
         <script src="../assets/main.js"></script>
     </body>

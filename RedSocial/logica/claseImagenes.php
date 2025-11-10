@@ -14,7 +14,7 @@ class ContenidoImagen{
     public function getCantidadImagenesAlbum($idUsuario){
         /*consulta de imagenes de albumnes */
 
-        $sqlAlbum="SELECT imagen.id_album,album.titulo, COUNT(imagen.id_imagen) AS cantidadImagenes FROM album INNER JOIN imagen ON album.id_album=imagen.id_album WHERE album.id_usuario='$idUsuario'  GROUP BY  album.id_album, album.titulo";
+        $sqlAlbum="SELECT imagen.id_album,album.titulo,imagen.url_imagen, COUNT(imagen.id_imagen) AS cantidadImagenes FROM album INNER JOIN imagen ON album.id_album=imagen.id_album WHERE album.id_usuario='$idUsuario'  GROUP BY  album.id_album, album.titulo";
 
         $imagenesAlbum=$this->conexionDB->ejecutarConsulta($sqlAlbum);
 
@@ -73,7 +73,7 @@ class ContenidoImagen{
 
     public function getAlbumUsuarioLikeado($idUsuario){
 
-        $sql="SELECT usuario.id_usuario, usuario.nombre, usuario.apellido, COUNT(imagen.id_imagen) AS cantidadImagenes 
+        $sql="SELECT usuario.id_usuario, usuario.nombre, usuario.apellido,imagen.url_imagen, COUNT(imagen.id_imagen) AS cantidadImagenes 
         FROM likes INNER JOIN imagen ON likes.id_imagen=imagen.id_imagen INNER JOIN usuario ON imagen.id_usuario=usuario.id_usuario
         INNER JOIN seguimiento ON seguimiento.id_usuario_seguido=imagen.id_usuario AND seguimiento.id_usuario_seguidor=likes.id_usuario
         WHERE likes.id_usuario='$idUsuario' GROUP BY usuario.id_usuario,usuario.nombre, usuario.apellido";
