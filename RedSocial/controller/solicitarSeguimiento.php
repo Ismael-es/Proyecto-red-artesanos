@@ -11,7 +11,7 @@
     
    $idUsuarioParaSeguir=$_GET['idUsuarios'];
     
-    $sqlVerSeguimento="SELECT seguimiento.estado,seguimiento.id_usuario_seguido, seguimiento.id_usuario_seguidor FROM seguimiento  WHERE id_usuario_seguidor='$idUsuarioSolicitaSeguir'";
+    $sqlVerSeguimento="SELECT seguimiento.estado,seguimiento.id_usuario_seguido, seguimiento.id_usuario_seguidor FROM seguimiento  WHERE id_usuario_seguidor='$idUsuarioSolicitaSeguir' AND id_usuario_seguido='$idUsuarioParaSeguir'";
 
     $verSeguidor=$conexionDB->ejecutarConsulta($sqlVerSeguimento);
 
