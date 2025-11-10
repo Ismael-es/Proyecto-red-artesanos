@@ -1,18 +1,26 @@
 <?php
 session_start();
 
-$idUsuariosPerfiles = $_GET['idUsuarios'];
+
 
 require_once "../logica/conexion.php";
 include "../controller/solicitarSeguimiento.php";
 include "../controller/controladorImagenes.php";
 include "../controller/DatosUsuarios.php";
 $galeria = new ContenidoImagen();
-$id_usuario = $_SESSION['idUsuario'];
+
+if(empty($_GET['idUsuarios'])){
+    header("Location:index.php");
+}else{
+    $idUsuariosPerfiles = $_GET['idUsuarios'];
+}
+
 
 if (empty($_SESSION['idUsuario'])) {
     header("Location: ../public/login.php");
     exit();
+}else{
+    $id_usuario = $_SESSION['idUsuario'];
 }
 ?>
 

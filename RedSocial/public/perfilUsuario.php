@@ -158,11 +158,6 @@ if(isset($_POST['cerrar'])){ //cierra la session
                             <img src="<?php echo $fila['url_imagen']; ?>" alt="<?php echo $fila['titulo']; ?>">
                             <div class="photo-overlay">
                                 <h3 class="photo-title"><?php echo $fila['titulo']; ?></h3>
-                                <div class="photo-actions">
-                                    <a href="#" class="photo-action">
-                                        <i class="fa-solid fa-pencil"></i>
-                                    </a>
-                                </div>
                             </div>
                         </div>
                         <?php } ?>
@@ -194,11 +189,6 @@ if(isset($_POST['cerrar'])){ //cierra la session
                                         <img src="<?php echo $imagenes['url_imagen']; ?>" alt="<?php echo $imagenes['titulo']; ?>">
                                         <div class="photo-overlay">
                                             <h3 class="photo-title"><?php echo $imagenes['titulo']; ?></h3>
-                                            <div class="photo-actions">
-                                                <a href="#" class="photo-action">
-                                                    <i class="fa-solid fa-pencil"></i>
-                                                </a>
-                                            </div>
                                         </div>
                                     </div>
                                     <?php } ?>
@@ -224,11 +214,6 @@ if(isset($_POST['cerrar'])){ //cierra la session
                                         <img src="<?php echo $imagenes['url_imagen']; ?>" alt="<?php echo $imagenes['titulo']; ?>">
                                         <div class="photo-overlay">
                                             <h3 class="photo-title"><?php echo $imagenes['titulo']; ?></h3>
-                                            <div class="photo-actions">
-                                                <a href="#" class="photo-action">
-                                                    <i class="fa-solid fa-pencil"></i>
-                                                </a>
-                                            </div>
                                         </div>
                                     </div>
                                     <?php } ?>
