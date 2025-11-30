@@ -4,7 +4,7 @@ if (!isset($_SESSION['idUsuario'])) {
     header("Location: login.php");
     exit();
 }
-include("../logica/claseImagenes.php"); //funciones
+include("../logica/claseImagenes.php"); //traer funciones
 $id_usuario = $_SESSION['idUsuario'];
 $galeria = new ContenidoImagen();
 ?>
@@ -122,3 +122,4 @@ $galeria = new ContenidoImagen();
 <script src="../assets/main.js"></script>
 </body>
 </html>
+
